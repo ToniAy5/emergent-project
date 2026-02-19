@@ -1,4 +1,4 @@
-import { Helmet } from 'react-helmet-async';
+import { useEffect } from 'react';
 import Header from './Header';
 import Footer from './Footer';
 import { useLanguage } from '../../context/LanguageContext';
@@ -54,14 +54,8 @@ export default function Layout({ children, title, description, canonicalPath = '
     },
     "priceRange": "$$",
     "areaServed": [
-      {
-        "@type": "Country",
-        "name": "Germany"
-      },
-      {
-        "@type": "Country", 
-        "name": "Europe"
-      }
+      { "@type": "Country", "name": "Germany" },
+      { "@type": "Country", "name": "Europe" }
     ],
     "hasOfferCatalog": {
       "@type": "OfferCatalog",
@@ -95,47 +89,76 @@ export default function Layout({ children, title, description, canonicalPath = '
     }
   };
 
+  useEffect(() => {
+    // Update document title
+    document.title = pageTitle;
+    
+    // Update meta description
+    let metaDescription = document.querySelector('meta[name="description"]');
+    if (!metaDescription) {
+      metaDescription = document.createElement('meta');
+      metaDescription.name = 'description';
+      document.head.appendChild(metaDescription);
+    }
+    metaDescription.content = pageDescription;
+
+    // Update canonical link
+    let canonical = document.querySelector('link[rel="canonical"]');
+    if (!canonical) {
+      canonical = document.createElement('link');
+      canonical.rel = 'canonical';
+      document.head.appendChild(canonical);
+    }
+    canonical.href = fullUrl;
+
+    // Update language
+    document.documentElement.lang = language;
+
+    // Add/update schema.org data
+    let schemaScript = document.querySelector('script[type="application/ld+json"]');
+    if (!schemaScript) {
+      schemaScript = document.createElement('script');
+      schemaScript.type = 'application/ld+json';
+      document.head.appendChild(schemaScript);
+    }
+    schemaScript.textContent = JSON.stringify(schemaData);
+
+    // Update OG tags
+    const updateMeta = (property, content, isProperty = true) => {
+      const selector = isProperty ? `meta[property="${property}"]` : `meta[name="${property}"]`;
+      let meta = document.querySelector(selector);
+      if (!meta) {
+        meta = document.createElement('meta');
+        if (isProperty) {
+          meta.setAttribute('property', property);
+        } else {
+          meta.name = property;
+        }
+        document.head.appendChild(meta);
+      }
+      meta.content = content;
+    };
+
+    updateMeta('og:type', 'website');
+    updateMeta('og:title', pageTitle);
+    updateMeta('og:description', pageDescription);
+    updateMeta('og:url', fullUrl);
+    updateMeta('og:site_name', 'TKS Kurier-Service GmbH');
+    updateMeta('og:locale', language === 'de' ? 'de_DE' : 'en_US');
+    updateMeta('twitter:card', 'summary_large_image', false);
+    updateMeta('twitter:title', pageTitle, false);
+    updateMeta('twitter:description', pageDescription, false);
+    updateMeta('geo.region', 'DE-SH', false);
+    updateMeta('geo.placename', 'Neumünster', false);
+  }, [pageTitle, pageDescription, fullUrl, language, schemaData]);
+
   return (
-    <>
-      <Helmet>
-        <html lang={language} />
-        <title>{pageTitle}</title>
-        <meta name="description" content={pageDescription} />
-        <meta name="robots" content="index, follow" />
-        <link rel="canonical" href={fullUrl} />
-        
-        {/* Open Graph */}
-        <meta property="og:type" content="website" />
-        <meta property="og:title" content={pageTitle} />
-        <meta property="og:description" content={pageDescription} />
-        <meta property="og:url" content={fullUrl} />
-        <meta property="og:site_name" content="TKS Kurier-Service GmbH" />
-        <meta property="og:locale" content={language === 'de' ? 'de_DE' : 'en_US'} />
-        
-        {/* Twitter */}
-        <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content={pageTitle} />
-        <meta name="twitter:description" content={pageDescription} />
-        
-        {/* Geo tags */}
-        <meta name="geo.region" content="DE-SH" />
-        <meta name="geo.placename" content="Neumünster" />
-        <meta name="geo.position" content="54.0712;9.9747" />
-        <meta name="ICBM" content="54.0712, 9.9747" />
-        
-        {/* Schema.org structured data */}
-        <script type="application/ld+json">
-          {JSON.stringify(schemaData)}
-        </script>
-      </Helmet>
-      
-      <div className="min-h-screen flex flex-col">
-        <Header />
-        <main className="flex-grow">
-          {children}
-        </main>
-        <Footer />
-      </div>
-    </>
+    <div className="min-h-screen flex flex-col">
+      <Header />
+      <main className="flex-grow">
+        {children}
+      </main>
+      <Footer />
+    </div>
   );
 }
