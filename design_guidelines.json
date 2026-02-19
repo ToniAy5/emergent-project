@@ -1,0 +1,129 @@
+{
+  "identity": {
+    "name": "TKS Kurier-Service GmbH",
+    "archetype": "The Performance Pro",
+    "vibe": "Tactical, High-Speed, Reliable, Industrial",
+    "emotion": "Trust through Precision",
+    "mission": "To deliver critical shipments with military precision and speed."
+  },
+  "typography": {
+    "headings": {
+      "font_family": "Barlow Condensed, sans-serif",
+      "weights": ["700", "800"],
+      "usage": "All section titles, hero text, and major CTAs. Use uppercase for maximum impact.",
+      "letter_spacing": "tracking-tight"
+    },
+    "body": {
+      "font_family": "Manrope, sans-serif",
+      "weights": ["400", "500", "600"],
+      "usage": "Paragraphs, labels, navigation, and form inputs.",
+      "letter_spacing": "tracking-normal"
+    },
+    "mono": {
+      "font_family": "JetBrains Mono, monospace",
+      "weights": ["400"],
+      "usage": "Technical specs, tracking numbers, data points."
+    },
+    "google_fonts_import": "https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Manrope:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap"
+  },
+  "colors": {
+    "primary": {
+      "name": "TKS Yellow",
+      "hex": "#FFD400",
+      "tailwind": "bg-[#FFD400] text-black",
+      "usage": "Primary CTAs, highlights, active states, progress bars."
+    },
+    "secondary": {
+      "name": "Obsidian Black",
+      "hex": "#111111",
+      "tailwind": "bg-[#111111] text-white",
+      "usage": "Header, Footer, Dark Sections, Primary Text on Light."
+    },
+    "background": {
+      "light": "#FFFFFF",
+      "subtle": "#F4F4F5",
+      "dark": "#09090B"
+    },
+    "text": {
+      "primary": "#18181B",
+      "secondary": "#71717A",
+      "inverse": "#FFFFFF"
+    },
+    "border": {
+      "light": "#E4E4E7",
+      "dark": "#27272A"
+    }
+  },
+  "layout": {
+    "container": {
+      "maxWidth": "max-w-7xl",
+      "padding": "px-4 md:px-8 lg:px-12",
+      "center": "mx-auto"
+    },
+    "spacing": {
+      "section_gap": "py-24 lg:py-32",
+      "element_gap": "gap-6 lg:gap-12"
+    },
+    "grid_system": {
+      "bento_mode_a": "grid grid-cols-1 md:grid-cols-8 lg:grid-cols-12 gap-4 md:gap-8",
+      "service_grid": "grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"
+    }
+  },
+  "components": {
+    "buttons": {
+      "primary": "bg-[#FFD400] text-black hover:bg-[#E6BF00] font-bold uppercase tracking-wide rounded-none px-8 py-4 transition-all duration-200 hover:-translate-y-1 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]",
+      "secondary": "bg-transparent border-2 border-black text-black hover:bg-black hover:text-white font-bold uppercase tracking-wide rounded-none px-8 py-4 transition-all duration-200",
+      "outline_dark": "bg-transparent border-2 border-white text-white hover:bg-white hover:text-black font-bold uppercase tracking-wide rounded-none px-8 py-4 transition-all duration-200"
+    },
+    "cards": {
+      "service_card": "group relative bg-white border border-zinc-200 p-8 hover:border-[#FFD400] transition-colors duration-300 flex flex-col h-full",
+      "feature_card": "bg-zinc-50 p-6 border-l-4 border-[#FFD400]"
+    },
+    "inputs": {
+      "style": "rounded-none border-zinc-300 focus:border-[#FFD400] focus:ring-1 focus:ring-[#FFD400] bg-white h-12"
+    }
+  },
+  "visual_enhancers": {
+    "textures": "Use subtle noise overlay on dark sections (opacity 0.05).",
+    "borders": "Use 'Grid Borders' style for technical sections (1px solid zinc-200).",
+    "shadows": "Sharp, hard shadows (shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]) for buttons and key elements to emphasize the 'tactical' feel.",
+    "icons": "Lucide React icons. Stroke width 1.5px. Use yellow fill for accents where appropriate."
+  },
+  "motion": {
+    "type": "Industrial & Linear",
+    "transitions": "transition-all duration-200 ease-out",
+    "hover_effects": "Slight lift (-2px) + Hard Shadow expansion.",
+    "scroll_reveal": "Fade in + Slide up (20px). Stagger children by 0.1s."
+  },
+  "images": {
+    "hero_bg": "https://images.pexels.com/photos/11654082/pexels-photo-11654082.jpeg",
+    "warehouse": "https://images.pexels.com/photos/4483555/pexels-photo-4483555.jpeg",
+    "cargo_plane": "https://images.pexels.com/photos/35424560/pexels-photo-35424560.jpeg",
+    "hazardous": "https://images.pexels.com/photos/16100084/pexels-photo-16100084.jpeg",
+    "handshake": "https://images.pexels.com/photos/6285089/pexels-photo-6720535.jpeg",
+    "map_placeholder": "Use a custom map component or a high-quality abstract map image."
+  },
+  "navigation": {
+    "structure": [
+      { "label": "Home", "path": "/" },
+      { "label": "Leistungen", "path": "/services" },
+      { "label": "Über uns", "path": "/about" },
+      { "label": "Kontakt", "path": "/contact" }
+    ],
+    "cta": { "label": "Angebot anfordern", "path": "/quote" }
+  },
+  "universal_guidelines": {
+    "do_not_use": ["Rounded corners > 4px", "Gradients on text", "Generic stock photos of people in suits"],
+    "must_do": ["Use uppercase for headings", "Ensure high contrast", "Keep layouts dense and information-rich"],
+    "accessibility": "Ensure all text on yellow background is BLACK (#000000) for contrast ratio > 10:1."
+  },
+  "instructions_to_main_agent": [
+    "1. Install dependencies: `npm install lucide-react framer-motion clsx tailwind-merge`",
+    "2. Update `tailwind.config.js` with the custom colors and fonts.",
+    "3. Create a `Layout` component that includes the Header (Dark) and Footer (Dark).",
+    "4. Build the `Hero` section using the 'hero_bg' image with a dark overlay (bg-black/60) to ensure text readability.",
+    "5. Implement the 'Service Grid' using the Bento Grid strategy.",
+    "6. Use the 'Contact Form' on the homepage for lead gen (high priority).",
+    "7. Ensure the site is fully responsive (Mobile First)."
+  ]
+}
