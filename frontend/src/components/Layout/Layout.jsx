@@ -87,7 +87,7 @@ export default function Layout({ children, title, description, canonicalPath = '
         }
       ]
     }
-  };
+  }), [language, baseUrl]);
 
   useEffect(() => {
     // Update document title
