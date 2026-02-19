@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, useMemo } from 'react';
 import Header from './Header';
 import Footer from './Footer';
 import { useLanguage } from '../../context/LanguageContext';
@@ -21,7 +21,7 @@ export default function Layout({ children, title, description, canonicalPath = '
   const pageDescription = description || defaultDescription;
 
   // Schema.org LocalBusiness structured data
-  const schemaData = {
+  const schemaData = useMemo(() => ({
     "@context": "https://schema.org",
     "@type": "LocalBusiness",
     "@id": baseUrl,
