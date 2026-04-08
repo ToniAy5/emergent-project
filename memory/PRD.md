@@ -18,32 +18,64 @@ Erstelle eine moderne, professionelle Website für einen deutschen Kurier- und T
 - Schema.org Markup für lokale SEO
 - 24/7 Erreichbarkeit hervorheben
 
-## What's Been Implemented (Feb 19, 2026)
+## What's Been Implemented
 
 ### Backend (FastAPI)
-- ✅ Contact form API (POST /api/contact)
-- ✅ Quote request API (POST /api/quote)
-- ✅ Services info API (GET /api/services)
-- ✅ Health check endpoint (GET /api/health)
-- ✅ MongoDB integration for data persistence
+- Contact form API (POST /api/contact)
+- Quote request API (POST /api/quote)
+- Services info API (GET /api/services)
+- Health check endpoint (GET /api/health)
+- MongoDB integration for data persistence
 
 ### Frontend (React)
-- ✅ Homepage with Hero, USPs, Services, Testimonials, Contact sections
-- ✅ Service overview page (/services)
-- ✅ Individual service detail pages (5 services)
-- ✅ About page (/about)
-- ✅ Contact page (/contact)
-- ✅ Quote request page (/quote)
-- ✅ Impressum & Datenschutz pages
-- ✅ Language switcher (DE/EN)
-- ✅ Mobile responsive design
-- ✅ SEO meta tags and Schema.org markup
+- Homepage with Hero, USPs, Services, Stats, Testimonials, Contact sections
+- Service overview page (/services)
+- Individual service detail pages (5 services)
+- About page (/about)
+- Contact page (/contact) with OpenStreetMap embed
+- Quote request page (/quote)
+- Impressum & Datenschutz pages
+- Language switcher (DE/EN)
+- Mobile responsive design
+
+### SEO (Feb 8, 2026)
+- Dynamic page titles via useEffect
+- Meta descriptions per page
+- Open Graph tags (og:title, og:description, og:url, og:site_name, og:locale)
+- Twitter card meta tags
+- Canonical URLs per page
+- Schema.org LocalBusiness structured data
+- Schema.org Service type on ServiceDetail pages
+- HTML lang attribute (de/en)
+- Geo meta tags (DE-SH, Neumünster)
+
+### Images (Feb 8, 2026)
+- Replaced all placeholder Pexels images with high-quality Unsplash stock photos
+- Hero: Delivery van in motion (night shot)
+- Services: Van on road, truck motion blur, hazmat tanker, warehouse, highway sunset
+- About: Logistics team, cargo van
 
 ### Design
 - Corporate Colors: Yellow (#FFD400), Black (#111111), White
 - Dark header, light content sections
 - Barlow Condensed + Manrope fonts
 - Industrial, tactical aesthetic
+
+## Architecture
+```
+/app/
+├── backend/
+│   └── server.py (FastAPI CRUD for contacts and quotes)
+├── frontend/src/
+│   ├── App.js (React Router setup)
+│   ├── index.css (Global styles & fonts)
+│   ├── context/LanguageContext.js (State for DE/EN switching)
+│   ├── components/
+│   │   ├── Layout/ (Header, Footer, Layout with SEO)
+│   │   └── ContactForm.jsx
+│   └── pages/ (Home, Services, ServiceDetail, About, Contact, Quote, Impressum, Datenschutz)
+└── memory/PRD.md
+```
 
 ## Prioritized Backlog
 
@@ -52,20 +84,20 @@ Erstelle eine moderne, professionelle Website für einen deutschen Kurier- und T
 - [x] Contact/Quote forms with backend integration
 - [x] Multi-language support
 - [x] Mobile responsive design
+- [x] High-quality stock photos
+- [x] SEO meta tags and Schema.org markup
+- [x] OpenStreetMap on Contact page
 
-### P1 - High Priority (Next Steps)
-- [ ] Google Maps embed on contact page
+### P1 - High Priority
 - [ ] Cookie consent banner (GDPR)
-- [ ] Real testimonials from customers
-- [ ] Actual vehicle images integration
 - [ ] Email notification for form submissions
+- [ ] Real testimonials from customers
 
 ### P2 - Medium Priority
 - [ ] Blog/News section for SEO
 - [ ] Live chat integration
 - [ ] Tracking portal for customers
 - [ ] Customer login area
-- [ ] Integration with booking/scheduling system
 
 ### P3 - Nice to Have
 - [ ] WhatsApp integration
@@ -73,9 +105,7 @@ Erstelle eine moderne, professionelle Website für einen deutschen Kurier- und T
 - [ ] Route optimization display
 - [ ] Carbon footprint calculator
 
-## Next Action Items
-1. Add Google Maps embed on contact page
-2. Implement cookie consent banner
-3. Set up email notifications (SendGrid/SMTP)
-4. Replace placeholder testimonials with real ones
-5. Add real vehicle/team photos
+## Technical Notes
+- react-helmet-async has bugs with title children in this environment. SEO tags are managed via useEffect in Layout.jsx.
+- Schema.org data injected as script[data-schema="tks"] element.
+- Do not alter the yellow/black color scheme (corporate identity).
