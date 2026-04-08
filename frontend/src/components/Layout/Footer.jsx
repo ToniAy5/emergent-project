@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
-import { Phone, Mail, MapPin, Clock, Truck } from 'lucide-react';
+import { Phone, Mail, MapPin, Clock } from 'lucide-react';
 import { useLanguage } from '../../context/LanguageContext';
+import Logo from '../Logo';
 
 export default function Footer() {
   const { t } = useLanguage();
@@ -22,13 +23,7 @@ export default function Footer() {
           {/* Company Info */}
           <div>
             <div className="flex items-center gap-3 mb-6">
-              <div className="bg-tks-yellow w-12 h-12 flex items-center justify-center">
-                <Truck className="w-6 h-6 text-black" />
-              </div>
-              <div>
-                <span className="font-heading font-bold text-lg tracking-wide block">TKS</span>
-                <span className="text-xs text-zinc-400 tracking-widest">KURIER-SERVICE GMBH</span>
-              </div>
+              <Logo />
             </div>
             <p className="text-zinc-400 text-sm leading-relaxed mb-6">
               {t('about_intro')}

@@ -3,6 +3,7 @@ import { Link, useLocation } from 'react-router-dom';
 import { Menu, X, Phone, Mail, Globe } from 'lucide-react';
 import { useLanguage } from '../../context/LanguageContext';
 import { Button } from '../ui/button';
+import Logo from '../Logo';
 
 export default function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -48,13 +49,7 @@ export default function Header() {
           <div className="flex items-center justify-between h-20">
             {/* Logo */}
             <Link to="/" className="flex items-center gap-3" data-testid="logo-link">
-              <div className="bg-tks-yellow w-12 h-12 flex items-center justify-center">
-                <span className="font-heading font-bold text-black text-2xl">TKS</span>
-              </div>
-              <div className="hidden sm:block">
-                <span className="font-heading font-bold text-lg tracking-wide">KURIER-SERVICE</span>
-                <span className="block text-xs text-zinc-400 tracking-widest">GMBH</span>
-              </div>
+              <Logo />
             </Link>
 
             {/* Desktop Navigation */}

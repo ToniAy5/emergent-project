@@ -46,6 +46,8 @@ Erstelle eine moderne, professionelle Website für TKS Kurier-Service GmbH, ein 
 - Service-Cards auf Homepage: rounded-3xl mit Hover-Effekten
 - Inputs: rounded-xl
 - Google Maps statt OpenStreetMap
+- Modernes SVG-Logo: TKS in gelbem rounded-xl Badge + "KURIER-SERVICE GMBH"
+- ScrollToTop-Komponente: Seite scrollt bei Seitenwechsel nach oben
 
 ## Prioritized Backlog
 
