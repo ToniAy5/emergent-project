@@ -103,27 +103,18 @@ export default function Contact() {
                 </div>
               </div>
 
-              {/* OpenStreetMap */}
-              <div className="border border-zinc-200 overflow-hidden" data-testid="contact-map">
+              {/* Google Maps */}
+              <div className="overflow-hidden rounded-2xl" data-testid="contact-map">
                 <iframe
                   title={language === 'de' ? 'Standort TKS Kurier-Service' : 'TKS Courier Service Location'}
-                  src="https://www.openstreetmap.org/export/embed.html?bbox=9.960%2C54.065%2C9.990%2C54.078&layer=mapnik&marker=54.0712%2C9.9747"
+                  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2345.5!2d9.9747!3d54.0712!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x47b2547c7a14b5e3%3A0x4248963c4e51c42f!2sSt%C3%B6rwiesen%201-3%2C%2024539%20Neum%C3%BCnster!5e0!3m2!1sde!2sde!4v1700000000000!5m2!1sde!2sde"
                   width="100%"
-                  height="256"
+                  height="300"
                   style={{ border: 0 }}
+                  allowFullScreen=""
                   loading="lazy"
                   referrerPolicy="no-referrer-when-downgrade"
                 />
-                <a 
-                  href="https://www.openstreetmap.org/?mlat=54.0712&mlon=9.9747#map=15/54.0712/9.9747"
-                  target="_blank" 
-                  rel="noopener noreferrer"
-                  className="flex items-center justify-center gap-2 bg-zinc-50 py-3 text-tks-black font-heading font-bold uppercase text-sm hover:text-tks-yellow transition-colors"
-                  data-testid="contact-map-link"
-                >
-                  <MapPin className="w-4 h-4" />
-                  {language === 'de' ? 'Größere Karte anzeigen' : 'View larger map'}
-                </a>
               </div>
             </div>
 

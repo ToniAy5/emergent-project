@@ -97,45 +97,45 @@ const servicesData = {
   },
   gefahrgut: {
     icon: AlertTriangle,
-    image: 'https://images.pexels.com/photos/4483608/pexels-photo-4483608.jpeg?auto=compress&cs=tinysrgb&w=1920',
+    image: 'https://images.unsplash.com/photo-1757191377281-fe41107bc9bc?auto=format&fit=crop&w=1920&q=80',
     de: {
-      title: 'Gefahrguttransporte',
-      subtitle: 'ADR-konforme Transporte von Gefahrgütern aller Klassen',
-      metaTitle: 'Gefahrguttransport Neumünster | ADR-Transport Schleswig-Holstein | TKS',
-      metaDesc: 'ADR-zertifizierte Gefahrguttransporte in Neumünster und Schleswig-Holstein. Alle Gefahrgutklassen. Geschulte Fahrer. Sichere Abwicklung. Jetzt Angebot anfordern!',
-      intro: 'Für den sicheren Transport von Gefahrgütern benötigen Sie einen zuverlässigen Partner. Unsere ADR-zertifizierten Fahrer und speziell ausgerüsteten Fahrzeuge garantieren höchste Sicherheit.',
+      title: 'Gefahrgut & ADR-Schulung',
+      subtitle: 'Geringfügige Gefahrguttransporte und professionelle ADR-Unterweisungen',
+      metaTitle: 'Gefahrgut & ADR-Schulung Neumünster | ADR 1.3 Unterweisung | TKS',
+      metaDesc: 'Geringfügige Gefahrguttransporte und ADR-Unterweisungen nach 1.3 in Neumünster und Schleswig-Holstein. Kompetente Beratung. Jetzt Angebot anfordern!',
+      intro: 'Wir transportieren geringfügige Gefahrgüter sicher und zuverlässig. Zusätzlich bieten wir professionelle ADR-Unterweisungen nach ADR 1.3 an – für Unternehmen, die ihre Mitarbeiter schulen möchten.',
       features: [
-        'ADR-zertifizierte Fahrer',
-        'Transport aller Gefahrgutklassen',
-        'Spezialfahrzeuge mit ADR-Ausrüstung',
+        'Geringfügige Gefahrguttransporte',
+        'ADR-Unterweisungen nach ADR 1.3',
+        'Professionelle Schulungen für Ihr Personal',
         'Vollständige Dokumentation',
-        'Beratung zu Gefahrgutvorschriften',
+        'Kompetente Beratung zu Vorschriften',
         'Versicherter Transport'
       ],
       benefits: [
-        { title: 'Zertifiziert', desc: 'Alle Fahrer mit gültigem ADR-Schein' },
-        { title: 'Sicher', desc: 'Modernste Ausrüstung und strenge Protokolle' },
-        { title: 'Kompetent', desc: 'Beratung und Unterstützung bei der Dokumentation' }
+        { title: 'Kompetent', desc: 'Langjährige Erfahrung im Umgang mit Gefahrgütern' },
+        { title: 'Schulung', desc: 'Professionelle ADR 1.3 Unterweisungen für Ihr Team' },
+        { title: 'Sicher', desc: 'Strenge Sicherheitsprotokolle und vollständige Dokumentation' }
       ]
     },
     en: {
-      title: 'Hazardous Goods Transport',
-      subtitle: 'ADR-compliant transport of hazardous goods of all classes',
-      metaTitle: 'Hazardous Goods Transport Neumünster | ADR Transport Schleswig-Holstein | TKS',
-      metaDesc: 'ADR-certified hazardous goods transport in Neumünster and Schleswig-Holstein. All hazmat classes. Trained drivers. Safe handling. Request a quote now!',
-      intro: 'For safe transport of hazardous goods, you need a reliable partner. Our ADR-certified drivers and specially equipped vehicles guarantee the highest safety standards.',
+      title: 'Hazardous Goods & ADR Training',
+      subtitle: 'Minor hazardous goods transport and professional ADR training',
+      metaTitle: 'Hazardous Goods & ADR Training Neumünster | ADR 1.3 Training | TKS',
+      metaDesc: 'Minor hazardous goods transport and ADR training according to 1.3 in Neumünster and Schleswig-Holstein. Expert consulting. Request a quote now!',
+      intro: 'We transport minor hazardous goods safely and reliably. Additionally, we offer professional ADR training according to ADR 1.3 – for companies looking to train their employees.',
       features: [
-        'ADR-certified drivers',
-        'Transport of all hazmat classes',
-        'Specialized vehicles with ADR equipment',
+        'Minor hazardous goods transport',
+        'ADR training according to ADR 1.3',
+        'Professional training for your staff',
         'Complete documentation',
-        'Hazmat regulations consulting',
+        'Expert consulting on regulations',
         'Insured transport'
       ],
       benefits: [
-        { title: 'Certified', desc: 'All drivers with valid ADR license' },
-        { title: 'Safe', desc: 'State-of-the-art equipment and strict protocols' },
-        { title: 'Competent', desc: 'Consulting and support for documentation' }
+        { title: 'Competent', desc: 'Years of experience handling hazardous goods' },
+        { title: 'Training', desc: 'Professional ADR 1.3 training for your team' },
+        { title: 'Safe', desc: 'Strict safety protocols and complete documentation' }
       ]
     }
   },
@@ -147,13 +147,13 @@ const servicesData = {
       subtitle: 'Flexible Lösungen für außergewöhnliche Transportanforderungen',
       metaTitle: 'Sondertransporte Neumünster | Spezialtransporte Schleswig-Holstein | TKS',
       metaDesc: 'Sondertransporte und Spezialtransporte in Neumünster und Schleswig-Holstein. Übergrößen, empfindliche Waren, individuelle Lösungen. Jetzt beraten lassen!',
-      intro: 'Nicht jede Sendung passt in die Norm. Für übergroße, empfindliche oder besonders wertvolle Güter entwickeln wir individuelle Transportlösungen.',
+      intro: 'Nicht jede Sendung passt in die Norm. Für empfindliche oder besonders wertvolle Güter entwickeln wir individuelle Transportlösungen.',
       features: [
-        'Übergrößen und Schwergut',
         'Empfindliche und fragile Waren',
         'Wertvolle Güter mit Spezialversicherung',
         'Klimatisierte Transporte',
         'Individuelle Verpackungslösungen',
+        'Flexible Abwicklung',
         'White-Glove-Service'
       ],
       benefits: [
@@ -166,14 +166,14 @@ const servicesData = {
       title: 'Parcel & Special Transport',
       subtitle: 'Flexible solutions for exceptional transport requirements',
       metaTitle: 'Special Transport Neumünster | Specialized Transport Schleswig-Holstein | TKS',
-      metaDesc: 'Special transport and specialized transport in Neumünster and Schleswig-Holstein. Oversized goods, sensitive items, individual solutions. Get advice now!',
-      intro: 'Not every shipment fits the norm. For oversized, sensitive, or particularly valuable goods, we develop individual transport solutions.',
+      metaDesc: 'Special transport and specialized transport in Neumünster and Schleswig-Holstein. Sensitive items, individual solutions. Get advice now!',
+      intro: 'Not every shipment fits the norm. For sensitive or particularly valuable goods, we develop individual transport solutions.',
       features: [
-        'Oversized and heavy goods',
         'Sensitive and fragile items',
         'Valuable goods with special insurance',
         'Climate-controlled transport',
         'Individual packaging solutions',
+        'Flexible handling',
         'White-glove service'
       ],
       benefits: [
@@ -356,7 +356,7 @@ export default function ServiceDetail() {
           <div className="flex flex-col sm:flex-row justify-center gap-4">
             <a href="tel:+4943218522304">
               <Button 
-                className="bg-black text-white hover:bg-zinc-800 font-heading font-bold uppercase tracking-wide px-8 py-6 text-lg w-full sm:w-auto"
+                className="bg-black text-white hover:bg-zinc-800 font-heading font-bold uppercase tracking-wide px-8 py-5 text-lg rounded-full w-full sm:w-auto transition-all duration-300 hover:-translate-y-0.5"
                 data-testid="service-detail-cta-phone"
               >
                 <Phone className="w-5 h-5 mr-2" />
@@ -366,7 +366,7 @@ export default function ServiceDetail() {
             <Link to="/quote">
               <Button 
                 variant="outline"
-                className="border-2 border-black text-black hover:bg-black hover:text-white font-heading font-bold uppercase tracking-wide px-8 py-6 text-lg w-full sm:w-auto"
+                className="border-2 border-black text-black hover:bg-black hover:text-white font-heading font-bold uppercase tracking-wide px-8 py-5 text-lg rounded-full w-full sm:w-auto transition-all duration-300 hover:-translate-y-0.5"
                 data-testid="service-detail-cta-quote"
               >
                 {t('cta_quote')}

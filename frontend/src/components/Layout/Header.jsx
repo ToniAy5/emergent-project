@@ -85,7 +85,7 @@ export default function Header() {
               </button>
               <Link to="/quote">
                 <Button 
-                  className="bg-tks-yellow text-black hover:bg-tks-yellow-hover font-heading font-bold uppercase tracking-wide px-6 py-2 btn-shadow"
+                  className="bg-tks-yellow text-black hover:bg-tks-yellow-hover font-heading font-bold uppercase tracking-wide px-6 py-2.5 rounded-full btn-shadow"
                   data-testid="header-quote-btn"
                 >
                   {t('nav_quote')}
@@ -134,7 +134,7 @@ export default function Header() {
                 ))}
                 <Link to="/quote" onClick={() => setIsMenuOpen(false)}>
                   <Button 
-                    className="w-full bg-tks-yellow text-black hover:bg-tks-yellow-hover font-heading font-bold uppercase tracking-wide py-4 mt-2"
+                    className="w-full bg-tks-yellow text-black hover:bg-tks-yellow-hover font-heading font-bold uppercase tracking-wide py-4 mt-2 rounded-full"
                     data-testid="mobile-quote-btn"
                   >
                     {t('nav_quote')}

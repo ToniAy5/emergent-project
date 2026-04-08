@@ -144,7 +144,7 @@ export default function Quote() {
                       value={formData.name}
                       onChange={handleChange}
                       required
-                      className="rounded-none border-zinc-300 focus:border-tks-yellow focus:ring-tks-yellow h-12"
+                      className="rounded-xl border-zinc-300 focus:border-tks-yellow focus:ring-tks-yellow h-12"
                       data-testid="quote-input-name"
                     />
                   </div>
@@ -158,7 +158,7 @@ export default function Quote() {
                       name="company"
                       value={formData.company}
                       onChange={handleChange}
-                      className="rounded-none border-zinc-300 focus:border-tks-yellow focus:ring-tks-yellow h-12"
+                      className="rounded-xl border-zinc-300 focus:border-tks-yellow focus:ring-tks-yellow h-12"
                       data-testid="quote-input-company"
                     />
                   </div>
@@ -174,7 +174,7 @@ export default function Quote() {
                       value={formData.email}
                       onChange={handleChange}
                       required
-                      className="rounded-none border-zinc-300 focus:border-tks-yellow focus:ring-tks-yellow h-12"
+                      className="rounded-xl border-zinc-300 focus:border-tks-yellow focus:ring-tks-yellow h-12"
                       data-testid="quote-input-email"
                     />
                   </div>
@@ -190,7 +190,7 @@ export default function Quote() {
                       value={formData.phone}
                       onChange={handleChange}
                       required
-                      className="rounded-none border-zinc-300 focus:border-tks-yellow focus:ring-tks-yellow h-12"
+                      className="rounded-xl border-zinc-300 focus:border-tks-yellow focus:ring-tks-yellow h-12"
                       data-testid="quote-input-phone"
                     />
                   </div>
@@ -209,7 +209,7 @@ export default function Quote() {
                       {t('quote_service_type')} *
                     </Label>
                     <Select value={formData.service_type} onValueChange={handleServiceChange} required>
-                      <SelectTrigger className="rounded-none border-zinc-300 focus:border-tks-yellow focus:ring-tks-yellow h-12" data-testid="quote-select-service">
+                      <SelectTrigger className="rounded-xl border-zinc-300 focus:border-tks-yellow focus:ring-tks-yellow h-12" data-testid="quote-select-service">
                         <SelectValue placeholder={t('select_service')} />
                       </SelectTrigger>
                       <SelectContent>
@@ -233,7 +233,7 @@ export default function Quote() {
                       onChange={handleChange}
                       required
                       placeholder={language === 'de' ? 'Straße, PLZ, Ort' : 'Street, ZIP, City'}
-                      className="rounded-none border-zinc-300 focus:border-tks-yellow focus:ring-tks-yellow h-12"
+                      className="rounded-xl border-zinc-300 focus:border-tks-yellow focus:ring-tks-yellow h-12"
                       data-testid="quote-input-pickup"
                     />
                   </div>
@@ -249,7 +249,7 @@ export default function Quote() {
                       onChange={handleChange}
                       required
                       placeholder={language === 'de' ? 'Straße, PLZ, Ort' : 'Street, ZIP, City'}
-                      className="rounded-none border-zinc-300 focus:border-tks-yellow focus:ring-tks-yellow h-12"
+                      className="rounded-xl border-zinc-300 focus:border-tks-yellow focus:ring-tks-yellow h-12"
                       data-testid="quote-input-delivery"
                     />
                   </div>
@@ -264,7 +264,7 @@ export default function Quote() {
                       value={formData.weight}
                       onChange={handleChange}
                       placeholder="z.B. 25 kg"
-                      className="rounded-none border-zinc-300 focus:border-tks-yellow focus:ring-tks-yellow h-12"
+                      className="rounded-xl border-zinc-300 focus:border-tks-yellow focus:ring-tks-yellow h-12"
                       data-testid="quote-input-weight"
                     />
                   </div>
@@ -279,7 +279,7 @@ export default function Quote() {
                       value={formData.dimensions}
                       onChange={handleChange}
                       placeholder="z.B. 50×40×30 cm"
-                      className="rounded-none border-zinc-300 focus:border-tks-yellow focus:ring-tks-yellow h-12"
+                      className="rounded-xl border-zinc-300 focus:border-tks-yellow focus:ring-tks-yellow h-12"
                       data-testid="quote-input-dimensions"
                     />
                   </div>
@@ -294,7 +294,7 @@ export default function Quote() {
                       type="date"
                       value={formData.date_needed}
                       onChange={handleChange}
-                      className="rounded-none border-zinc-300 focus:border-tks-yellow focus:ring-tks-yellow h-12"
+                      className="rounded-xl border-zinc-300 focus:border-tks-yellow focus:ring-tks-yellow h-12"
                       data-testid="quote-input-date"
                     />
                   </div>
@@ -332,7 +332,7 @@ export default function Quote() {
                     onChange={handleChange}
                     rows={4}
                     placeholder={language === 'de' ? 'Besondere Anforderungen, Hinweise...' : 'Special requirements, notes...'}
-                    className="rounded-none border-zinc-300 focus:border-tks-yellow focus:ring-tks-yellow resize-none"
+                    className="rounded-xl border-zinc-300 focus:border-tks-yellow focus:ring-tks-yellow resize-none"
                     data-testid="quote-input-additional"
                   />
                 </div>

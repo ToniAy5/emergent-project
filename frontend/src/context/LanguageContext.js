@@ -22,12 +22,12 @@ const translations = {
     usp_nationwide_desc: "Flächendeckender Service",
     usp_same_day: "Same-Day Delivery",
     usp_same_day_desc: "Lieferung noch am selben Tag",
-    usp_hazmat: "ADR-zertifiziert",
-    usp_hazmat_desc: "Gefahrguttransporte",
+    usp_hazmat: "Gefahrgut-Kompetenz",
+    usp_hazmat_desc: "Schulung & Transport",
     
     // Services
     services_title: "UNSERE LEISTUNGEN",
-    services_subtitle: "Von Express-Kurierdiensten bis hin zu Gefahrguttransporten – wir bieten maßgeschneiderte Logistiklösungen",
+    services_subtitle: "Von Express-Kurierdiensten bis hin zu Gefahrgut-Schulungen – wir bieten maßgeschneiderte Logistiklösungen",
     
     service_courier: "Kurierdienste",
     service_courier_desc: "Express- und Standard-Kurierdienste für schnelle und zuverlässige Lieferungen. Von Dokumenten bis hin zu Paketen – wir liefern pünktlich.",
@@ -35,8 +35,8 @@ const translations = {
     service_sameday: "Same-Day & Eiltransporte",
     service_sameday_desc: "Eilige Sendungen noch am selben Tag zugestellt. Deutschlandweit mit garantierter Zustellung innerhalb weniger Stunden.",
     
-    service_hazmat: "Gefahrguttransporte",
-    service_hazmat_desc: "ADR-konforme Transporte von Gefahrgütern aller Klassen. Geschultes Personal und zertifizierte Fahrzeuge für maximale Sicherheit.",
+    service_hazmat: "Gefahrgut & ADR-Schulung",
+    service_hazmat_desc: "Geringfügige Gefahrguttransporte und ADR-Unterweisungen nach ADR 1.3. Kompetente Beratung und professionelle Schulungen.",
     
     service_special: "Paket- & Sondertransporte",
     service_special_desc: "Flexible Lösungen für Pakete und Sondersendungen jeder Art. Vom Einzelpaket bis zur kompletten Ladung.",
@@ -140,12 +140,12 @@ const translations = {
     usp_nationwide_desc: "Comprehensive coverage",
     usp_same_day: "Same-Day Delivery",
     usp_same_day_desc: "Delivery on the same day",
-    usp_hazmat: "ADR Certified",
-    usp_hazmat_desc: "Hazardous goods transport",
+    usp_hazmat: "Hazmat Expertise",
+    usp_hazmat_desc: "Training & Transport",
     
     // Services
     services_title: "OUR SERVICES",
-    services_subtitle: "From express courier services to hazardous goods transport – we offer tailored logistics solutions",
+    services_subtitle: "From express courier services to hazardous goods training – we offer tailored logistics solutions",
     
     service_courier: "Courier Services",
     service_courier_desc: "Express and standard courier services for fast and reliable deliveries. From documents to packages – we deliver on time.",
@@ -153,8 +153,8 @@ const translations = {
     service_sameday: "Same-Day & Express Transport",
     service_sameday_desc: "Urgent shipments delivered the same day. Nationwide with guaranteed delivery within hours.",
     
-    service_hazmat: "Hazardous Goods Transport",
-    service_hazmat_desc: "ADR-compliant transport of hazardous goods of all classes. Trained personnel and certified vehicles for maximum safety.",
+    service_hazmat: "Hazardous Goods & ADR Training",
+    service_hazmat_desc: "Minor hazardous goods transport and ADR training according to ADR 1.3. Expert consulting and professional training sessions.",
     
     service_special: "Parcel & Special Transport",
     service_special_desc: "Flexible solutions for parcels and special shipments of all kinds. From single packages to full loads.",

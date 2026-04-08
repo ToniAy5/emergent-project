@@ -1,8 +1,7 @@
 import { Link } from 'react-router-dom';
-import { Truck, Zap, AlertTriangle, Package, Route, ArrowRight, Phone } from 'lucide-react';
+import { Truck, Zap, AlertTriangle, Package, Route, ArrowRight } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 import Layout from '../components/Layout/Layout';
-import { Button } from '../components/ui/button';
 
 export default function Services() {
   const { t, language } = useLanguage();
@@ -35,8 +34,8 @@ export default function Services() {
       path: '/services/gefahrgut',
       image: 'https://images.unsplash.com/photo-1757191377281-fe41107bc9bc?auto=format&fit=crop&w=800&q=80',
       features: language === 'de' 
-        ? ['ADR-zertifizierte Fahrer', 'Alle Gefahrgutklassen', 'Dokumentation & Beratung']
-        : ['ADR-certified drivers', 'All hazmat classes', 'Documentation & consulting']
+        ? ['Geringfügige Gefahrgüter', 'ADR-Unterweisungen nach 1.3', 'Kompetente Beratung']
+        : ['Minor hazardous goods', 'ADR training acc. to 1.3', 'Expert consulting']
     },
     { 
       icon: Package, 
@@ -45,8 +44,8 @@ export default function Services() {
       path: '/services/sondertransporte',
       image: 'https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=800&q=80',
       features: language === 'de' 
-        ? ['Übergrößen & Schwergut', 'Empfindliche Waren', 'Individuelle Lösungen']
-        : ['Oversized & heavy goods', 'Sensitive goods', 'Individual solutions']
+        ? ['Empfindliche Waren', 'Individuelle Lösungen', 'Flexible Abwicklung']
+        : ['Sensitive goods', 'Individual solutions', 'Flexible handling']
     },
     { 
       icon: Route, 
@@ -55,117 +54,124 @@ export default function Services() {
       path: '/services/verteilertouren',
       image: 'https://images.unsplash.com/photo-1773871614094-ddd11df362ed?auto=format&fit=crop&w=800&q=80',
       features: language === 'de' 
-        ? ['Regelmäßige Touren', 'Optimierte Routen', 'Flexible Zeitfenster']
-        : ['Regular routes', 'Optimized routes', 'Flexible time windows']
+        ? ['Optimierte Routen', 'Regelmäßige Touren', 'Flexible Zeitfenster']
+        : ['Optimized routes', 'Regular tours', 'Flexible time windows']
     },
   ];
 
   return (
     <Layout 
-      title={language === 'de' 
-        ? 'Unsere Leistungen | TKS Kurier-Service GmbH – Express-Transport Schleswig-Holstein'
-        : 'Our Services | TKS Courier Service GmbH – Express Transport Schleswig-Holstein'}
-      description={language === 'de'
-        ? 'TKS Kurier-Service bietet Express-Kurierdienste, Same-Day Delivery, Gefahrguttransporte, Sondertransporte und Verteilertouren. Jetzt informieren!'
-        : 'TKS Courier Service offers express courier services, same-day delivery, hazardous goods transport, special transport and distribution routes. Learn more!'}
+      title={language === 'de' ? 'Leistungen | TKS Kurier-Service GmbH' : 'Services | TKS Courier Service GmbH'}
+      description={language === 'de' ? 'Unsere Leistungen: Express-Kurierdienste, Same-Day Delivery, Gefahrgut-Schulungen, Sondertransporte und Verteilertouren.' : 'Our services: Express courier, same-day delivery, hazmat training, special transport and distribution routes.'}
       canonicalPath="/services"
     >
       {/* Hero */}
-      <section className="bg-tks-black py-20 noise-overlay" data-testid="services-hero">
-        <div className="relative max-w-7xl mx-auto px-4 md:px-8 text-center">
-          <h1 className="font-heading font-extrabold text-4xl sm:text-5xl lg:text-6xl text-white uppercase mb-6" data-testid="services-page-title">
+      <section className="bg-tks-black py-24 md:py-32" data-testid="services-hero">
+        <div className="max-w-7xl mx-auto px-6 md:px-12">
+          <p className="text-tks-yellow font-heading uppercase tracking-[0.2em] text-sm mb-4">
+            {language === 'de' ? 'Was wir bieten' : 'What we offer'}
+          </p>
+          <h1 className="font-heading font-extrabold text-4xl sm:text-5xl lg:text-6xl text-white uppercase tracking-tight">
             {t('services_title')}
           </h1>
-          <p className="text-lg md:text-xl text-zinc-300 max-w-3xl mx-auto">
+          <p className="mt-6 text-zinc-400 text-lg max-w-2xl leading-relaxed">
             {t('services_subtitle')}
           </p>
         </div>
       </section>
 
-      {/* Services Grid */}
-      <section className="py-24 bg-white" data-testid="services-grid">
-        <div className="max-w-7xl mx-auto px-4 md:px-8">
-          <div className="space-y-16">
-            {services.map((service, index) => (
-              <div 
-                key={index}
-                className={`grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-center ${
-                  index % 2 === 1 ? 'lg:flex-row-reverse' : ''
-                }`}
-                data-testid={`service-section-${index}`}
-              >
-                <div className={index % 2 === 1 ? 'lg:order-2' : ''}>
-                  <div className="relative overflow-hidden">
-                    <img 
-                      src={service.image} 
-                      alt={service.title}
-                      className="w-full h-64 md:h-80 object-cover"
-                    />
-                    <div className="absolute top-4 left-4 bg-tks-yellow p-3">
-                      <service.icon className="w-8 h-8 text-black" />
+      {/* Service Rows */}
+      <section className="py-24 md:py-32 bg-white" data-testid="services-list">
+        <div className="max-w-7xl mx-auto px-6 md:px-12">
+          <div className="space-y-32">
+            {services.map((service, idx) => {
+              const Icon = service.icon;
+              const isReversed = idx % 2 === 1;
+              
+              return (
+                <div 
+                  key={service.path}
+                  className={`grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-20 items-center ${isReversed ? 'lg:direction-rtl' : ''}`}
+                  data-testid={`service-row-${idx}`}
+                >
+                  {/* Image */}
+                  <div className={`lg:col-span-6 ${isReversed ? 'lg:order-2' : 'lg:order-1'}`}>
+                    <div className="overflow-hidden rounded-3xl group">
+                      <img 
+                        src={service.image}
+                        alt={service.title}
+                        className="w-full h-[320px] lg:h-[420px] object-cover transition-transform duration-700 group-hover:scale-105"
+                        loading="lazy"
+                      />
                     </div>
                   </div>
+
+                  {/* Content */}
+                  <div className={`lg:col-span-6 ${isReversed ? 'lg:order-1' : 'lg:order-2'}`}>
+                    <div className="flex items-center gap-4 mb-6">
+                      <div className="w-14 h-14 bg-tks-yellow/10 rounded-2xl flex items-center justify-center">
+                        <Icon className="w-7 h-7 text-tks-yellow" />
+                      </div>
+                      <h2 className="font-heading font-extrabold text-2xl sm:text-3xl lg:text-4xl text-tks-black uppercase tracking-tight">
+                        {service.title}
+                      </h2>
+                    </div>
+                    
+                    <p className="text-zinc-600 text-base lg:text-lg leading-relaxed mb-8">
+                      {service.desc}
+                    </p>
+
+                    <ul className="space-y-3 mb-10">
+                      {service.features.map((feature, fIdx) => (
+                        <li key={fIdx} className="flex items-center gap-3 text-tks-black">
+                          <span className="w-2 h-2 bg-tks-yellow rounded-full flex-shrink-0" />
+                          <span className="text-sm lg:text-base">{feature}</span>
+                        </li>
+                      ))}
+                    </ul>
+
+                    <Link to={service.path}>
+                      <button 
+                        className="inline-flex items-center gap-3 px-8 py-4 bg-tks-yellow text-tks-black font-bold rounded-full hover:bg-[#FFEA66] transition-all duration-300 transform hover:-translate-y-1 shadow-[0_8px_30px_rgba(255,212,0,0.25)] hover:shadow-[0_12px_40px_rgba(255,212,0,0.35)]"
+                        data-testid={`service-cta-${idx}`}
+                      >
+                        {t('learn_more')}
+                        <ArrowRight className="w-5 h-5" />
+                      </button>
+                    </Link>
+                  </div>
                 </div>
-                
-                <div className={index % 2 === 1 ? 'lg:order-1' : ''}>
-                  <h2 className="font-heading font-extrabold text-2xl sm:text-3xl lg:text-4xl text-tks-black uppercase mb-4">
-                    {service.title}
-                  </h2>
-                  <p className="text-zinc-600 text-lg mb-6">
-                    {service.desc}
-                  </p>
-                  <ul className="space-y-3 mb-8">
-                    {service.features.map((feature, i) => (
-                      <li key={i} className="flex items-center gap-3">
-                        <div className="w-2 h-2 bg-tks-yellow" />
-                        <span className="text-zinc-700">{feature}</span>
-                      </li>
-                    ))}
-                  </ul>
-                  <Link to={service.path}>
-                    <Button 
-                      className="bg-tks-yellow text-black hover:bg-tks-yellow-hover font-heading font-bold uppercase tracking-wide px-8 py-4 btn-shadow"
-                      data-testid={`service-cta-${index}`}
-                    >
-                      {t('learn_more')}
-                      <ArrowRight className="w-5 h-5 ml-2" />
-                    </Button>
-                  </Link>
-                </div>
-              </div>
-            ))}
+              );
+            })}
           </div>
         </div>
       </section>
 
-      {/* CTA Section */}
-      <section className="py-16 bg-tks-yellow" data-testid="services-cta">
-        <div className="max-w-7xl mx-auto px-4 md:px-8 text-center">
-          <h2 className="font-heading font-extrabold text-3xl sm:text-4xl text-black uppercase mb-4">
+      {/* CTA */}
+      <section className="bg-tks-black py-24" data-testid="services-cta">
+        <div className="max-w-4xl mx-auto px-6 md:px-12 text-center">
+          <h2 className="font-heading font-extrabold text-3xl sm:text-4xl lg:text-5xl text-white uppercase tracking-tight mb-6">
             {t('cta_title')}
           </h2>
-          <p className="text-lg text-black/80 mb-8">
+          <p className="text-zinc-400 text-lg mb-10 max-w-xl mx-auto leading-relaxed">
             {t('cta_subtitle')}
           </p>
-          <div className="flex flex-col sm:flex-row justify-center gap-4">
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
             <a href="tel:+4943218522304">
-              <Button 
-                className="bg-black text-white hover:bg-zinc-800 font-heading font-bold uppercase tracking-wide px-8 py-6 text-lg w-full sm:w-auto"
+              <button 
+                className="inline-flex items-center gap-3 px-8 py-4 bg-tks-yellow text-tks-black font-bold rounded-full hover:bg-[#FFEA66] transition-all duration-300 transform hover:-translate-y-1 shadow-[0_8px_30px_rgba(255,212,0,0.3)]"
                 data-testid="services-cta-phone"
               >
-                <Phone className="w-5 h-5 mr-2" />
                 {t('cta_phone')}
-              </Button>
+              </button>
             </a>
             <Link to="/quote">
-              <Button 
-                variant="outline"
-                className="border-2 border-black text-black hover:bg-black hover:text-white font-heading font-bold uppercase tracking-wide px-8 py-6 text-lg w-full sm:w-auto"
+              <button 
+                className="inline-flex items-center gap-3 px-8 py-4 bg-transparent text-white font-bold rounded-full border-2 border-white/30 hover:border-white hover:bg-white/10 transition-all duration-300 transform hover:-translate-y-1"
                 data-testid="services-cta-quote"
               >
                 {t('cta_quote')}
-                <ArrowRight className="w-5 h-5 ml-2" />
-              </Button>
+              </button>
             </Link>
           </div>
         </div>

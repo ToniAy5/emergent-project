@@ -98,7 +98,7 @@ export default function ContactForm() {
             value={formData.name}
             onChange={handleChange}
             required
-            className="rounded-none border-zinc-300 focus:border-tks-yellow focus:ring-tks-yellow h-12"
+            className="rounded-xl border-zinc-300 focus:border-tks-yellow focus:ring-tks-yellow h-12"
             data-testid="contact-input-name"
           />
         </div>
@@ -114,7 +114,7 @@ export default function ContactForm() {
             value={formData.email}
             onChange={handleChange}
             required
-            className="rounded-none border-zinc-300 focus:border-tks-yellow focus:ring-tks-yellow h-12"
+            className="rounded-xl border-zinc-300 focus:border-tks-yellow focus:ring-tks-yellow h-12"
             data-testid="contact-input-email"
           />
         </div>
@@ -131,7 +131,7 @@ export default function ContactForm() {
             type="tel"
             value={formData.phone}
             onChange={handleChange}
-            className="rounded-none border-zinc-300 focus:border-tks-yellow focus:ring-tks-yellow h-12"
+            className="rounded-xl border-zinc-300 focus:border-tks-yellow focus:ring-tks-yellow h-12"
             data-testid="contact-input-phone"
           />
         </div>
@@ -145,7 +145,7 @@ export default function ContactForm() {
             name="company"
             value={formData.company}
             onChange={handleChange}
-            className="rounded-none border-zinc-300 focus:border-tks-yellow focus:ring-tks-yellow h-12"
+            className="rounded-xl border-zinc-300 focus:border-tks-yellow focus:ring-tks-yellow h-12"
             data-testid="contact-input-company"
           />
         </div>
@@ -156,7 +156,7 @@ export default function ContactForm() {
           {t('contact_service')}
         </Label>
         <Select value={formData.service} onValueChange={handleServiceChange}>
-          <SelectTrigger className="rounded-none border-zinc-300 focus:border-tks-yellow focus:ring-tks-yellow h-12" data-testid="contact-select-service">
+          <SelectTrigger className="rounded-xl border-zinc-300 focus:border-tks-yellow focus:ring-tks-yellow h-12" data-testid="contact-select-service">
             <SelectValue placeholder={t('select_service')} />
           </SelectTrigger>
           <SelectContent>
@@ -180,7 +180,7 @@ export default function ContactForm() {
           onChange={handleChange}
           required
           rows={5}
-          className="rounded-none border-zinc-300 focus:border-tks-yellow focus:ring-tks-yellow resize-none"
+          className="rounded-xl border-zinc-300 focus:border-tks-yellow focus:ring-tks-yellow resize-none"
           data-testid="contact-input-message"
         />
       </div>
@@ -194,7 +194,7 @@ export default function ContactForm() {
       <Button
         type="submit"
         disabled={isLoading}
-        className="w-full bg-tks-yellow text-black hover:bg-tks-yellow-hover font-heading font-bold uppercase tracking-wide py-6 btn-shadow"
+        className="w-full bg-tks-yellow text-black hover:bg-tks-yellow-hover font-heading font-bold uppercase tracking-wide py-5 rounded-full btn-shadow"
         data-testid="contact-submit-btn"
       >
         {isLoading ? (

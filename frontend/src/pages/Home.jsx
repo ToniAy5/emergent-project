@@ -52,10 +52,10 @@ export default function Home() {
   ];
 
   const stats = [
-    { value: '15+', label: t('trust_years') },
+    { value: '25+', label: t('trust_years') },
     { value: '50.000+', label: t('trust_deliveries') },
     { value: '500+', label: t('trust_customers') },
-    { value: '12+', label: t('trust_vehicles') },
+    { value: '18+', label: t('trust_vehicles') },
   ];
 
   const testimonials = [
@@ -120,7 +120,7 @@ export default function Home() {
             <div className="flex flex-col sm:flex-row gap-4 animate-fade-in-up animation-delay-300">
               <Link to="/quote">
                 <Button 
-                  className="bg-tks-yellow text-black hover:bg-tks-yellow-hover font-heading font-bold uppercase tracking-wide px-8 py-6 text-lg btn-shadow w-full sm:w-auto"
+                  className="bg-tks-yellow text-black hover:bg-tks-yellow-hover font-heading font-bold uppercase tracking-wide px-8 py-5 text-lg rounded-full btn-shadow w-full sm:w-auto"
                   data-testid="hero-cta-primary"
                 >
                   {t('hero_cta_primary')}
@@ -129,7 +129,7 @@ export default function Home() {
               <Link to="/services">
                 <Button 
                   variant="outline"
-                  className="border-2 border-white text-white hover:bg-white hover:text-black font-heading font-bold uppercase tracking-wide px-8 py-6 text-lg w-full sm:w-auto"
+                  className="border-2 border-white text-white hover:bg-white hover:text-black font-heading font-bold uppercase tracking-wide px-8 py-5 text-lg rounded-full w-full sm:w-auto transition-all duration-300 hover:-translate-y-0.5"
                   data-testid="hero-cta-secondary"
                 >
                   {t('hero_cta_secondary')}
@@ -192,28 +192,27 @@ export default function Home() {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
             {services.map((service, index) => (
               <Link
                 key={index}
                 to={service.path}
-                className="group relative bg-white border border-zinc-200 p-8 hover:border-tks-yellow transition-all duration-300 flex flex-col h-full"
+                className="group relative bg-zinc-50 rounded-3xl p-10 hover:bg-white hover:shadow-xl transition-all duration-500 flex flex-col h-full"
                 data-testid={`service-card-${index}`}
               >
-                <div className="bg-tks-yellow w-14 h-14 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
-                  <service.icon className="w-7 h-7 text-black" />
+                <div className="bg-tks-yellow/10 w-14 h-14 rounded-2xl flex items-center justify-center mb-6 group-hover:bg-tks-yellow group-hover:scale-110 transition-all duration-300">
+                  <service.icon className="w-7 h-7 text-tks-yellow group-hover:text-black transition-colors" />
                 </div>
                 <h3 className="font-heading font-bold text-xl uppercase text-tks-black mb-3">
                   {service.title}
                 </h3>
-                <p className="text-zinc-600 text-sm leading-relaxed flex-grow mb-4">
+                <p className="text-zinc-600 text-sm leading-relaxed flex-grow mb-6">
                   {service.desc}
                 </p>
                 <div className="flex items-center gap-2 text-tks-black font-heading font-bold uppercase text-sm group-hover:text-tks-yellow transition-colors">
                   {t('learn_more')}
                   <ArrowRight className="w-4 h-4 group-hover:translate-x-2 transition-transform" />
                 </div>
-                <div className="absolute bottom-0 left-0 w-full h-1 bg-tks-yellow scale-x-0 group-hover:scale-x-100 transition-transform origin-left" />
               </Link>
             ))}
           </div>
@@ -249,11 +248,11 @@ export default function Home() {
             {[
               { 
                 title: language === 'de' ? 'Regionale Expertise' : 'Regional Expertise',
-                desc: language === 'de' ? 'Seit Jahren fest verwurzelt in Schleswig-Holstein und ganz Deutschland.' : 'Firmly rooted in Schleswig-Holstein and throughout Germany for years.'
+                desc: language === 'de' ? 'Seit über 25 Jahren fest verwurzelt in Schleswig-Holstein und ganz Deutschland.' : 'Firmly rooted in Schleswig-Holstein and throughout Germany for over 25 years.'
               },
               { 
-                title: language === 'de' ? 'Zertifizierte Fahrer' : 'Certified Drivers',
-                desc: language === 'de' ? 'ADR-geschultes Personal für sichere Gefahrguttransporte.' : 'ADR-trained personnel for safe hazardous goods transport.'
+                title: language === 'de' ? 'Geschultes Personal' : 'Trained Staff',
+                desc: language === 'de' ? 'Professionelle ADR-Unterweisungen nach 1.3 und erfahrene Fahrer.' : 'Professional ADR training according to 1.3 and experienced drivers.'
               },
               { 
                 title: language === 'de' ? 'Moderne Flotte' : 'Modern Fleet',
@@ -369,7 +368,7 @@ export default function Home() {
           <div className="flex flex-col sm:flex-row justify-center gap-4">
             <a href="tel:+4943218522304">
               <Button 
-                className="bg-black text-white hover:bg-zinc-800 font-heading font-bold uppercase tracking-wide px-8 py-6 text-lg w-full sm:w-auto"
+                className="bg-black text-white hover:bg-zinc-800 font-heading font-bold uppercase tracking-wide px-8 py-5 text-lg rounded-full w-full sm:w-auto transition-all duration-300 hover:-translate-y-0.5"
                 data-testid="cta-phone-btn"
               >
                 <Phone className="w-5 h-5 mr-2" />
@@ -379,7 +378,7 @@ export default function Home() {
             <Link to="/quote">
               <Button 
                 variant="outline"
-                className="border-2 border-black text-black hover:bg-black hover:text-white font-heading font-bold uppercase tracking-wide px-8 py-6 text-lg w-full sm:w-auto"
+                className="border-2 border-black text-black hover:bg-black hover:text-white font-heading font-bold uppercase tracking-wide px-8 py-5 text-lg rounded-full w-full sm:w-auto transition-all duration-300 hover:-translate-y-0.5"
                 data-testid="cta-quote-btn"
               >
                 {t('cta_quote')}

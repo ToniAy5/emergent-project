@@ -26,17 +26,17 @@ export default function About() {
   ];
 
   const milestones = language === 'de' ? [
-    { year: '2009', text: 'Gründung der TKS Kurier-Service GmbH in Neumünster' },
-    { year: '2012', text: 'Erweiterung auf deutschlandweite Transporte' },
-    { year: '2015', text: 'ADR-Zertifizierung für Gefahrguttransporte' },
-    { year: '2018', text: 'Aufbau europaweiter Logistikpartnerschaften' },
+    { year: '2000', text: 'Gründung der TKS Kurier-Service GmbH in Neumünster' },
+    { year: '2005', text: 'Erweiterung auf deutschlandweite Transporte' },
+    { year: '2010', text: 'Einführung von Gefahrgut-Schulungen nach ADR 1.3' },
+    { year: '2015', text: 'Aufbau europaweiter Logistikpartnerschaften' },
     { year: '2022', text: 'Modernisierung der gesamten Fahrzeugflotte' },
     { year: '2024', text: 'Einführung von Echtzeit-Tracking-Systemen' }
   ] : [
-    { year: '2009', text: 'Foundation of TKS Kurier-Service GmbH in Neumünster' },
-    { year: '2012', text: 'Expansion to nationwide transport' },
-    { year: '2015', text: 'ADR certification for hazardous goods transport' },
-    { year: '2018', text: 'Establishment of Europe-wide logistics partnerships' },
+    { year: '2000', text: 'Foundation of TKS Kurier-Service GmbH in Neumünster' },
+    { year: '2005', text: 'Expansion to nationwide transport' },
+    { year: '2010', text: 'Introduction of hazardous goods training according to ADR 1.3' },
+    { year: '2015', text: 'Establishment of Europe-wide logistics partnerships' },
     { year: '2022', text: 'Modernization of the entire vehicle fleet' },
     { year: '2024', text: 'Introduction of real-time tracking systems' }
   ];
@@ -97,7 +97,7 @@ export default function About() {
                 className="w-full h-[400px] object-cover"
               />
               <div className="absolute -bottom-6 -left-6 bg-tks-yellow p-6">
-                <div className="font-heading font-extrabold text-4xl text-black">15+</div>
+                <div className="font-heading font-extrabold text-4xl text-black">25+</div>
                 <div className="font-heading font-bold text-sm text-black uppercase tracking-wide">
                   {t('trust_years')}
                 </div>
@@ -198,7 +198,7 @@ export default function About() {
               
               <div className="grid grid-cols-2 gap-6">
                 <div className="bg-zinc-50 p-4 border-l-4 border-tks-yellow">
-                  <div className="font-heading font-extrabold text-3xl text-tks-black">12+</div>
+                  <div className="font-heading font-extrabold text-3xl text-tks-black">18+</div>
                   <div className="text-sm text-zinc-600">{t('trust_vehicles')}</div>
                 </div>
                 <div className="bg-zinc-50 p-4 border-l-4 border-tks-yellow">
@@ -223,7 +223,7 @@ export default function About() {
           <div className="flex flex-col sm:flex-row justify-center gap-4">
             <a href="tel:+4943218522304">
               <Button 
-                className="bg-black text-white hover:bg-zinc-800 font-heading font-bold uppercase tracking-wide px-8 py-6 text-lg w-full sm:w-auto"
+                className="bg-black text-white hover:bg-zinc-800 font-heading font-bold uppercase tracking-wide px-8 py-5 text-lg rounded-full w-full sm:w-auto transition-all duration-300 hover:-translate-y-0.5"
                 data-testid="about-cta-phone"
               >
                 <Phone className="w-5 h-5 mr-2" />
@@ -233,7 +233,7 @@ export default function About() {
             <Link to="/quote">
               <Button 
                 variant="outline"
-                className="border-2 border-black text-black hover:bg-black hover:text-white font-heading font-bold uppercase tracking-wide px-8 py-6 text-lg w-full sm:w-auto"
+                className="border-2 border-black text-black hover:bg-black hover:text-white font-heading font-bold uppercase tracking-wide px-8 py-5 text-lg rounded-full w-full sm:w-auto transition-all duration-300 hover:-translate-y-0.5"
                 data-testid="about-cta-quote"
               >
                 {t('cta_quote')}
