@@ -1,9 +1,10 @@
-import { useEffect, useMemo } from 'react';
+import { useMemo } from 'react';
+import { Helmet } from 'react-helmet-async';
 import Header from './Header';
 import Footer from './Footer';
 import { useLanguage } from '../../context/LanguageContext';
 
-export default function Layout({ children, title, description, canonicalPath = '' }) {
+export default function Layout({ children, title, description, canonicalPath = '', schemaOverride }) {
   const { language } = useLanguage();
   
   const baseUrl = 'https://tks-kurierservice.de';
@@ -20,8 +21,7 @@ export default function Layout({ children, title, description, canonicalPath = '
   const pageTitle = title || defaultTitle;
   const pageDescription = description || defaultDescription;
 
-  // Schema.org LocalBusiness structured data
-  const schemaData = useMemo(() => ({
+  const localBusinessSchema = useMemo(() => ({
     "@context": "https://schema.org",
     "@type": "LocalBusiness",
     "@id": baseUrl,
@@ -89,71 +89,34 @@ export default function Layout({ children, title, description, canonicalPath = '
     }
   }), [language, baseUrl]);
 
-  useEffect(() => {
-    // Update document title
-    document.title = pageTitle;
-    
-    // Update meta description
-    let metaDescription = document.querySelector('meta[name="description"]');
-    if (!metaDescription) {
-      metaDescription = document.createElement('meta');
-      metaDescription.name = 'description';
-      document.head.appendChild(metaDescription);
-    }
-    metaDescription.content = pageDescription;
-
-    // Update canonical link
-    let canonical = document.querySelector('link[rel="canonical"]');
-    if (!canonical) {
-      canonical = document.createElement('link');
-      canonical.rel = 'canonical';
-      document.head.appendChild(canonical);
-    }
-    canonical.href = fullUrl;
-
-    // Update language
-    document.documentElement.lang = language;
-
-    // Add/update schema.org data
-    let schemaScript = document.querySelector('script[type="application/ld+json"]');
-    if (!schemaScript) {
-      schemaScript = document.createElement('script');
-      schemaScript.type = 'application/ld+json';
-      document.head.appendChild(schemaScript);
-    }
-    schemaScript.textContent = JSON.stringify(schemaData);
-
-    // Update OG tags
-    const updateMeta = (property, content, isProperty = true) => {
-      const selector = isProperty ? `meta[property="${property}"]` : `meta[name="${property}"]`;
-      let meta = document.querySelector(selector);
-      if (!meta) {
-        meta = document.createElement('meta');
-        if (isProperty) {
-          meta.setAttribute('property', property);
-        } else {
-          meta.name = property;
-        }
-        document.head.appendChild(meta);
-      }
-      meta.content = content;
-    };
-
-    updateMeta('og:type', 'website');
-    updateMeta('og:title', pageTitle);
-    updateMeta('og:description', pageDescription);
-    updateMeta('og:url', fullUrl);
-    updateMeta('og:site_name', 'TKS Kurier-Service GmbH');
-    updateMeta('og:locale', language === 'de' ? 'de_DE' : 'en_US');
-    updateMeta('twitter:card', 'summary_large_image', false);
-    updateMeta('twitter:title', pageTitle, false);
-    updateMeta('twitter:description', pageDescription, false);
-    updateMeta('geo.region', 'DE-SH', false);
-    updateMeta('geo.placename', 'Neumünster', false);
-  }, [pageTitle, pageDescription, fullUrl, language, schemaData]);
+  const schemaData = schemaOverride || localBusinessSchema;
 
   return (
     <div className="min-h-screen flex flex-col">
+      <Helmet
+        htmlAttributes={{ lang: language }}
+        title={pageTitle}
+        meta={[
+          { name: 'description', content: pageDescription },
+          { property: 'og:type', content: 'website' },
+          { property: 'og:title', content: pageTitle },
+          { property: 'og:description', content: pageDescription },
+          { property: 'og:url', content: fullUrl },
+          { property: 'og:site_name', content: 'TKS Kurier-Service GmbH' },
+          { property: 'og:locale', content: language === 'de' ? 'de_DE' : 'en_US' },
+          { name: 'twitter:card', content: 'summary_large_image' },
+          { name: 'twitter:title', content: pageTitle },
+          { name: 'twitter:description', content: pageDescription },
+          { name: 'geo.region', content: 'DE-SH' },
+          { name: 'geo.placename', content: 'Neumünster' },
+        ]}
+        link={[
+          { rel: 'canonical', href: fullUrl }
+        ]}
+        script={[
+          { type: 'application/ld+json', innerHTML: JSON.stringify(schemaData) }
+        ]}
+      />
       <Header />
       <main className="flex-grow">
         {children}

@@ -4,11 +4,12 @@ import { useLanguage } from '../context/LanguageContext';
 import Layout from '../components/Layout/Layout';
 import { Button } from '../components/ui/button';
 import ContactForm from '../components/ContactForm';
+import { useMemo } from 'react';
 
 const servicesData = {
   kurierdienste: {
     icon: Truck,
-    image: 'https://images.pexels.com/photos/4246120/pexels-photo-4246120.jpeg?auto=compress&cs=tinysrgb&w=1920',
+    image: 'https://images.unsplash.com/photo-1694802180731-1ee2ea37692a?auto=format&fit=crop&w=1920&q=80',
     de: {
       title: 'Kurierdienste',
       subtitle: 'Express- und Standard-Kurierdienste für schnelle, zuverlässige Lieferungen',
@@ -52,7 +53,7 @@ const servicesData = {
   },
   'same-day': {
     icon: Zap,
-    image: 'https://images.pexels.com/photos/6169668/pexels-photo-6169668.jpeg?auto=compress&cs=tinysrgb&w=1920',
+    image: 'https://images.unsplash.com/photo-1569153689628-df82366aa3bb?auto=format&fit=crop&w=1920&q=80',
     de: {
       title: 'Same-Day & Eiltransporte',
       subtitle: 'Ihre Sendung noch heute – garantiert und zuverlässig',
@@ -140,7 +141,7 @@ const servicesData = {
   },
   sondertransporte: {
     icon: Package,
-    image: 'https://images.pexels.com/photos/4483610/pexels-photo-4483610.jpeg?auto=compress&cs=tinysrgb&w=1920',
+    image: 'https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=1920&q=80',
     de: {
       title: 'Paket- & Sondertransporte',
       subtitle: 'Flexible Lösungen für außergewöhnliche Transportanforderungen',
@@ -184,7 +185,7 @@ const servicesData = {
   },
   verteilertouren: {
     icon: Route,
-    image: 'https://images.pexels.com/photos/4391470/pexels-photo-4391470.jpeg?auto=compress&cs=tinysrgb&w=1920',
+    image: 'https://images.unsplash.com/photo-1773871614094-ddd11df362ed?auto=format&fit=crop&w=1920&q=80',
     de: {
       title: 'Verteilertouren',
       subtitle: 'Effiziente und planbare Lieferungen für Ihr Unternehmen',
@@ -233,12 +234,40 @@ export default function ServiceDetail() {
   const { t, language } = useLanguage();
 
   const service = servicesData[serviceId];
+  const content = service ? service[language] : null;
+
+  const serviceSchema = useMemo(() => {
+    if (!content) return null;
+    return {
+      "@context": "https://schema.org",
+      "@type": "Service",
+      "name": content.title,
+      "description": content.intro,
+      "provider": {
+        "@type": "LocalBusiness",
+        "name": "TKS Kurier-Service GmbH",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "Störwiesen 1-3",
+          "addressLocality": "Neumünster",
+          "postalCode": "24539",
+          "addressRegion": "Schleswig-Holstein",
+          "addressCountry": "DE"
+        },
+        "telephone": "+49-4321-8522304"
+      },
+      "areaServed": {
+        "@type": "Country",
+        "name": "Germany"
+      },
+      "url": `https://tks-kurierservice.de/services/${serviceId}`
+    };
+  }, [content, serviceId]);
 
   if (!service) {
     return <Navigate to="/services" replace />;
   }
 
-  const content = service[language];
   const Icon = service.icon;
 
   return (
@@ -246,6 +275,7 @@ export default function ServiceDetail() {
       title={content.metaTitle}
       description={content.metaDesc}
       canonicalPath={`/services/${serviceId}`}
+      schemaOverride={serviceSchema}
     >
       {/* Hero */}
       <section className="relative bg-tks-black py-24 noise-overlay" data-testid="service-detail-hero">

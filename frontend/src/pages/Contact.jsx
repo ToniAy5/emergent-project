@@ -103,20 +103,27 @@ export default function Contact() {
                 </div>
               </div>
 
-              {/* Map Placeholder */}
-              <div className="bg-zinc-100 border border-zinc-200 h-64 flex items-center justify-center">
-                <div className="text-center">
-                  <MapPin className="w-12 h-12 text-tks-yellow mx-auto mb-2" />
-                  <p className="text-zinc-600">Störwiesen 1–3, 24539 Neumünster</p>
-                  <a 
-                    href="https://maps.google.com/?q=Störwiesen+1-3,+24539+Neumünster" 
-                    target="_blank" 
-                    rel="noopener noreferrer"
-                    className="text-tks-black font-heading font-bold uppercase text-sm hover:text-tks-yellow transition-colors mt-2 inline-block"
-                  >
-                    {language === 'de' ? 'In Google Maps öffnen →' : 'Open in Google Maps →'}
-                  </a>
-                </div>
+              {/* OpenStreetMap */}
+              <div className="border border-zinc-200 overflow-hidden" data-testid="contact-map">
+                <iframe
+                  title={language === 'de' ? 'Standort TKS Kurier-Service' : 'TKS Courier Service Location'}
+                  src="https://www.openstreetmap.org/export/embed.html?bbox=9.960%2C54.065%2C9.990%2C54.078&layer=mapnik&marker=54.0712%2C9.9747"
+                  width="100%"
+                  height="256"
+                  style={{ border: 0 }}
+                  loading="lazy"
+                  referrerPolicy="no-referrer-when-downgrade"
+                />
+                <a 
+                  href="https://www.openstreetmap.org/?mlat=54.0712&mlon=9.9747#map=15/54.0712/9.9747"
+                  target="_blank" 
+                  rel="noopener noreferrer"
+                  className="flex items-center justify-center gap-2 bg-zinc-50 py-3 text-tks-black font-heading font-bold uppercase text-sm hover:text-tks-yellow transition-colors"
+                  data-testid="contact-map-link"
+                >
+                  <MapPin className="w-4 h-4" />
+                  {language === 'de' ? 'Größere Karte anzeigen' : 'View larger map'}
+                </a>
               </div>
             </div>
 

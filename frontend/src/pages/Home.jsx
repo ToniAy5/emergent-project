@@ -99,7 +99,7 @@ export default function Home() {
       >
         <div 
           className="absolute inset-0 bg-cover bg-center opacity-30"
-          style={{ backgroundImage: 'url(https://images.pexels.com/photos/4483610/pexels-photo-4483610.jpeg?auto=compress&cs=tinysrgb&w=1920)' }}
+          style={{ backgroundImage: 'url(https://images.unsplash.com/photo-1639416943955-c1281e3c2da3?auto=format&fit=crop&w=1920&q=80)' }}
         />
         <div className="absolute inset-0 bg-gradient-to-r from-tks-black via-tks-black/90 to-transparent" />
         

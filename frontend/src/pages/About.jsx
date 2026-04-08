@@ -92,7 +92,7 @@ export default function About() {
             
             <div className="relative">
               <img 
-                src="https://images.pexels.com/photos/4391486/pexels-photo-4391486.jpeg?auto=compress&cs=tinysrgb&w=800"
+                src="https://images.unsplash.com/photo-1664382953403-fc1ac77073a0?auto=format&fit=crop&w=800&q=80"
                 alt={language === 'de' ? 'TKS Kurier-Service Team' : 'TKS Courier Service Team'}
                 className="w-full h-[400px] object-cover"
               />
@@ -180,7 +180,7 @@ export default function About() {
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
             <div className="order-2 lg:order-1">
               <img 
-                src="https://images.pexels.com/photos/4391479/pexels-photo-4391479.jpeg?auto=compress&cs=tinysrgb&w=800"
+                src="https://images.unsplash.com/photo-1768400554801-2002b63e0591?auto=format&fit=crop&w=800&q=80"
                 alt={language === 'de' ? 'TKS Fahrzeugflotte' : 'TKS Vehicle Fleet'}
                 className="w-full h-[400px] object-cover"
               />

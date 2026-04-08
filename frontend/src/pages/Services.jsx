@@ -13,7 +13,7 @@ export default function Services() {
       title: t('service_courier'), 
       desc: t('service_courier_desc'),
       path: '/services/kurierdienste',
-      image: 'https://images.pexels.com/photos/4246120/pexels-photo-4246120.jpeg?auto=compress&cs=tinysrgb&w=800',
+      image: 'https://images.unsplash.com/photo-1694802180731-1ee2ea37692a?auto=format&fit=crop&w=800&q=80',
       features: language === 'de' 
         ? ['Dokumenten- & Paketversand', 'Express- & Standardlieferung', 'Deutschlandweit & Europa']
         : ['Document & parcel shipping', 'Express & standard delivery', 'Nationwide & Europe']
@@ -23,7 +23,7 @@ export default function Services() {
       title: t('service_sameday'), 
       desc: t('service_sameday_desc'),
       path: '/services/same-day',
-      image: 'https://images.pexels.com/photos/6169668/pexels-photo-6169668.jpeg?auto=compress&cs=tinysrgb&w=800',
+      image: 'https://images.unsplash.com/photo-1569153689628-df82366aa3bb?auto=format&fit=crop&w=800&q=80',
       features: language === 'de' 
         ? ['Lieferung am selben Tag', 'Abholung innerhalb 1h möglich', 'Tracking in Echtzeit']
         : ['Same-day delivery', 'Pickup within 1h possible', 'Real-time tracking']
@@ -33,7 +33,7 @@ export default function Services() {
       title: t('service_hazmat'), 
       desc: t('service_hazmat_desc'),
       path: '/services/gefahrgut',
-      image: 'https://images.pexels.com/photos/4483608/pexels-photo-4483608.jpeg?auto=compress&cs=tinysrgb&w=800',
+      image: 'https://images.unsplash.com/photo-1757191377281-fe41107bc9bc?auto=format&fit=crop&w=800&q=80',
       features: language === 'de' 
         ? ['ADR-zertifizierte Fahrer', 'Alle Gefahrgutklassen', 'Dokumentation & Beratung']
         : ['ADR-certified drivers', 'All hazmat classes', 'Documentation & consulting']
@@ -43,7 +43,7 @@ export default function Services() {
       title: t('service_special'), 
       desc: t('service_special_desc'),
       path: '/services/sondertransporte',
-      image: 'https://images.pexels.com/photos/4483610/pexels-photo-4483610.jpeg?auto=compress&cs=tinysrgb&w=800',
+      image: 'https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=800&q=80',
       features: language === 'de' 
         ? ['Übergrößen & Schwergut', 'Empfindliche Waren', 'Individuelle Lösungen']
         : ['Oversized & heavy goods', 'Sensitive goods', 'Individual solutions']
@@ -53,7 +53,7 @@ export default function Services() {
       title: t('service_distribution'), 
       desc: t('service_distribution_desc'),
       path: '/services/verteilertouren',
-      image: 'https://images.pexels.com/photos/4391470/pexels-photo-4391470.jpeg?auto=compress&cs=tinysrgb&w=800',
+      image: 'https://images.unsplash.com/photo-1773871614094-ddd11df362ed?auto=format&fit=crop&w=800&q=80',
       features: language === 'de' 
         ? ['Regelmäßige Touren', 'Optimierte Routen', 'Flexible Zeitfenster']
         : ['Regular routes', 'Optimized routes', 'Flexible time windows']
