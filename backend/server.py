@@ -158,10 +158,10 @@ async def get_services():
             },
             {
                 "id": "gefahrgut",
-                "name_de": "Gefahrguttransporte",
-                "name_en": "Hazardous Goods Transport",
-                "description_de": "ADR-konforme Transporte von Gefahrgütern aller Klassen.",
-                "description_en": "ADR-compliant transport of hazardous goods of all classes."
+                "name_de": "Gefahrgut & ADR-Schulung",
+                "name_en": "Hazardous Goods & ADR Training",
+                "description_de": "Geringfügige Gefahrguttransporte und ADR-Unterweisungen nach ADR 1.3.",
+                "description_en": "Minor hazardous goods transport and ADR training according to ADR 1.3."
             },
             {
                 "id": "sondertransporte",

@@ -1,111 +1,78 @@
 # TKS Kurier-Service GmbH - Product Requirements Document
 
 ## Original Problem Statement
-Erstelle eine moderne, professionelle Website für einen deutschen Kurier- und Transportdienstleister mit Fokus auf SEO, Conversion und Vertrauen. Die Firma heißt TKS Kurier-Service GmbH mit Sitz in Neumünster (Schleswig-Holstein) und bietet deutschlandweite sowie europaweite Kurier-, Express- und Same-Day-Transport-Leistungen an.
+Erstelle eine moderne, professionelle Website für TKS Kurier-Service GmbH, ein Kurier- und Transportdienstleister mit Sitz in Neumünster (Schleswig-Holstein). Die Website soll SEO-optimiert, Mobile-First, zweisprachig (DE/EN) und mit Leadgenerierungs-Formularen ausgestattet sein.
 
-## User Personas
-1. **B2B Logistikmanager** - Benötigt zuverlässige Express-Transporte für Produktionsunternehmen
-2. **Einkäufer in KMUs** - Sucht flexible Kurierlösungen für regelmäßige Lieferungen
-3. **Pharma/Medizin-Branche** - Benötigt zeitkritische und temperaturkontrollierte Transporte
-4. **Industrie-Unternehmen** - Gefahrguttransporte mit ADR-Zertifizierung erforderlich
+## Corporate Design
+- Farben: Gelb (#FFD400), Schwarz (#111111), Weiß
+- Fonts: Barlow Condensed (Überschriften) + Manrope (Fließtext)
+- Design: Modern, offen, pill-shaped Buttons, großzügige Abstände, rounded-3xl Bilder
 
-## Core Requirements (Static)
-- SEO-optimierte Texte mit lokalen Keywords
-- Mobile-First-Design
-- Mehrsprachigkeit (DE/EN)
-- Kontakt- und Angebotsformulare
-- Vertrauenselemente (Testimonials, USPs)
-- Schema.org Markup für lokale SEO
-- 24/7 Erreichbarkeit hervorheben
+## Firmendaten (verifiziert mit Inhaber)
+- **Erfahrung**: 25+ Jahre
+- **Fahrzeuge**: 18+
+- **Gefahrgut**: Nur GERINGFÜGIGES Gefahrgut (NICHT alle Klassen)
+- **ADR**: Kein ADR-Führerschein, KEINE ADR-zertifizierten Fahrer
+- **ADR-Schulung**: Bietet ADR-Unterweisungen nach ADR 1.3 an
+- **Sondertransporte**: KEINE Übergrößen & Schwergut
+- **Gründungsjahr**: ca. 2000
 
-## What's Been Implemented
+## Implementierte Features
 
-### Backend (FastAPI)
-- Contact form API (POST /api/contact)
-- Quote request API (POST /api/quote)
-- Services info API (GET /api/services)
-- Health check endpoint (GET /api/health)
-- MongoDB integration for data persistence
+### Seiten
+- Homepage (Hero, USPs, Services, Stats, Testimonials, Kontakt, CTA)
+- Leistungen-Übersicht (/services) - Neues Layout mit alternierenden Bild/Text-Zeilen
+- 5 Service-Detailseiten (/services/kurierdienste, same-day, gefahrgut, sondertransporte, verteilertouren)
+- Über uns (/about) - Meilensteine ab 2000
+- Kontakt (/contact) - Google Maps Embed
+- Angebot anfordern (/quote)
+- Impressum & Datenschutz
 
-### Frontend (React)
-- Homepage with Hero, USPs, Services, Stats, Testimonials, Contact sections
-- Service overview page (/services)
-- Individual service detail pages (5 services)
-- About page (/about)
-- Contact page (/contact) with OpenStreetMap embed
-- Quote request page (/quote)
-- Impressum & Datenschutz pages
-- Language switcher (DE/EN)
-- Mobile responsive design
+### Backend API
+- POST /api/contact - Kontaktformular
+- POST /api/quote - Angebotsanfrage
+- GET /api/services - Dienstleistungen
+- GET /api/health - Health Check
 
-### SEO (Feb 8, 2026)
-- Dynamic page titles via useEffect
-- Meta descriptions per page
-- Open Graph tags (og:title, og:description, og:url, og:site_name, og:locale)
-- Twitter card meta tags
-- Canonical URLs per page
-- Schema.org LocalBusiness structured data
-- Schema.org Service type on ServiceDetail pages
-- HTML lang attribute (de/en)
-- Geo meta tags (DE-SH, Neumünster)
+### SEO
+- Dynamische Seitentitel via useEffect
+- Meta-Beschreibungen, OG-Tags, Canonical-URLs
+- Schema.org: LocalBusiness + Service-Typ
+- HTML lang-Attribut (de/en)
 
-### Images (Feb 8, 2026)
-- Replaced all placeholder Pexels images with high-quality Unsplash stock photos
-- Hero: Delivery van in motion (night shot)
-- Services: Van on road, truck motion blur, hazmat tanker, warehouse, highway sunset
-- About: Logistics team, cargo van
-
-### Design
-- Corporate Colors: Yellow (#FFD400), Black (#111111), White
-- Dark header, light content sections
-- Barlow Condensed + Manrope fonts
-- Industrial, tactical aesthetic
-
-## Architecture
-```
-/app/
-├── backend/
-│   └── server.py (FastAPI CRUD for contacts and quotes)
-├── frontend/src/
-│   ├── App.js (React Router setup)
-│   ├── index.css (Global styles & fonts)
-│   ├── context/LanguageContext.js (State for DE/EN switching)
-│   ├── components/
-│   │   ├── Layout/ (Header, Footer, Layout with SEO)
-│   │   └── ContactForm.jsx
-│   └── pages/ (Home, Services, ServiceDetail, About, Contact, Quote, Impressum, Datenschutz)
-└── memory/PRD.md
-```
+### Design (Feb 8, 2026)
+- Pill-Buttons (rounded-full) mit gelbem Glow-Schatten
+- Services-Seite: Alternierende Zeilen mit gap-20, rounded-3xl Bilder
+- Service-Cards auf Homepage: rounded-3xl mit Hover-Effekten
+- Inputs: rounded-xl
+- Google Maps statt OpenStreetMap
 
 ## Prioritized Backlog
 
-### P0 - Critical (Done)
-- [x] Core pages and navigation
-- [x] Contact/Quote forms with backend integration
-- [x] Multi-language support
-- [x] Mobile responsive design
-- [x] High-quality stock photos
-- [x] SEO meta tags and Schema.org markup
-- [x] OpenStreetMap on Contact page
+### P0 - Erledigt
+- [x] Alle Seiten und Navigation
+- [x] Kontakt-/Angebotsformulare mit Backend
+- [x] Mehrsprachigkeit (DE/EN)
+- [x] Mobile responsive Design
+- [x] Hochwertige Stockfotos
+- [x] SEO Meta-Tags und Schema.org
+- [x] Google Maps auf Kontaktseite
+- [x] Inhaltliche Korrekturen (ADR, Gefahrgut, Stats)
+- [x] Design-Modernisierung (Buttons, Services-Layout, Abstände)
 
-### P1 - High Priority
-- [ ] Cookie consent banner (GDPR)
-- [ ] Email notification for form submissions
-- [ ] Real testimonials from customers
+### P1 - Ausstehend
+- [ ] Cookie-Consent-Banner (DSGVO)
+- [ ] E-Mail-Benachrichtigungen für Formulare
+- [ ] Flotte mit Fahrzeugmaßen anzeigen
+- [ ] Echte Kundenbewertungen
 
-### P2 - Medium Priority
-- [ ] Blog/News section for SEO
-- [ ] Live chat integration
-- [ ] Tracking portal for customers
-- [ ] Customer login area
+### P2 - Backlog
+- [ ] Blog/News-Bereich für SEO
+- [ ] WhatsApp-Integration
+- [ ] Kundenportal / Tracking
+- [ ] Preisrechner
 
-### P3 - Nice to Have
-- [ ] WhatsApp integration
-- [ ] Price calculator
-- [ ] Route optimization display
-- [ ] Carbon footprint calculator
-
-## Technical Notes
-- react-helmet-async has bugs with title children in this environment. SEO tags are managed via useEffect in Layout.jsx.
-- Schema.org data injected as script[data-schema="tks"] element.
-- Do not alter the yellow/black color scheme (corporate identity).
+## Technische Hinweise
+- react-helmet-async crasht mit `<title>` Children → useEffect in Layout.jsx verwenden
+- Schema.org: script[data-schema="tks"] Element
+- Gelb/Schwarz-Farbschema NICHT ändern (Corporate Identity)
