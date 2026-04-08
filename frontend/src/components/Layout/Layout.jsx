@@ -1,5 +1,4 @@
-import { useMemo } from 'react';
-import { Helmet } from 'react-helmet-async';
+import { useMemo, useEffect } from 'react';
 import Header from './Header';
 import Footer from './Footer';
 import { useLanguage } from '../../context/LanguageContext';
@@ -91,32 +90,54 @@ export default function Layout({ children, title, description, canonicalPath = '
 
   const schemaData = schemaOverride || localBusinessSchema;
 
+  useEffect(() => {
+    document.title = pageTitle;
+    document.documentElement.lang = language;
+
+    const setMeta = (selector, attr, value) => {
+      let el = document.querySelector(selector);
+      if (!el) {
+        el = document.createElement('meta');
+        const isProperty = attr === 'property';
+        el.setAttribute(isProperty ? 'property' : 'name', selector.match(/["']([^"']+)["']/)?.[1] || '');
+        document.head.appendChild(el);
+      }
+      el.content = value;
+    };
+
+    setMeta('meta[name="description"]', 'name', pageDescription);
+    setMeta('meta[property="og:type"]', 'property', 'website');
+    setMeta('meta[property="og:title"]', 'property', pageTitle);
+    setMeta('meta[property="og:description"]', 'property', pageDescription);
+    setMeta('meta[property="og:url"]', 'property', fullUrl);
+    setMeta('meta[property="og:site_name"]', 'property', 'TKS Kurier-Service GmbH');
+    setMeta('meta[property="og:locale"]', 'property', language === 'de' ? 'de_DE' : 'en_US');
+    setMeta('meta[name="twitter:card"]', 'name', 'summary_large_image');
+    setMeta('meta[name="twitter:title"]', 'name', pageTitle);
+    setMeta('meta[name="twitter:description"]', 'name', pageDescription);
+    setMeta('meta[name="geo.region"]', 'name', 'DE-SH');
+    setMeta('meta[name="geo.placename"]', 'name', 'Neumünster');
+
+    let canonical = document.querySelector('link[rel="canonical"]');
+    if (!canonical) {
+      canonical = document.createElement('link');
+      canonical.rel = 'canonical';
+      document.head.appendChild(canonical);
+    }
+    canonical.href = fullUrl;
+
+    let schemaScript = document.querySelector('script[data-schema="tks"]');
+    if (!schemaScript) {
+      schemaScript = document.createElement('script');
+      schemaScript.type = 'application/ld+json';
+      schemaScript.setAttribute('data-schema', 'tks');
+      document.head.appendChild(schemaScript);
+    }
+    schemaScript.textContent = JSON.stringify(schemaData);
+  }, [pageTitle, pageDescription, fullUrl, language, schemaData]);
+
   return (
     <div className="min-h-screen flex flex-col">
-      <Helmet
-        htmlAttributes={{ lang: language }}
-        title={pageTitle}
-        meta={[
-          { name: 'description', content: pageDescription },
-          { property: 'og:type', content: 'website' },
-          { property: 'og:title', content: pageTitle },
-          { property: 'og:description', content: pageDescription },
-          { property: 'og:url', content: fullUrl },
-          { property: 'og:site_name', content: 'TKS Kurier-Service GmbH' },
-          { property: 'og:locale', content: language === 'de' ? 'de_DE' : 'en_US' },
-          { name: 'twitter:card', content: 'summary_large_image' },
-          { name: 'twitter:title', content: pageTitle },
-          { name: 'twitter:description', content: pageDescription },
-          { name: 'geo.region', content: 'DE-SH' },
-          { name: 'geo.placename', content: 'Neumünster' },
-        ]}
-        link={[
-          { rel: 'canonical', href: fullUrl }
-        ]}
-        script={[
-          { type: 'application/ld+json', innerHTML: JSON.stringify(schemaData) }
-        ]}
-      />
       <Header />
       <main className="flex-grow">
         {children}
