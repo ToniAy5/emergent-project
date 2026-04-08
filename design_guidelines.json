@@ -1,129 +1,108 @@
 {
-  "identity": {
-    "name": "TKS Kurier-Service GmbH",
-    "archetype": "The Performance Pro",
-    "vibe": "Tactical, High-Speed, Reliable, Industrial",
-    "emotion": "Trust through Precision",
-    "mission": "To deliver critical shipments with military precision and speed."
+  "project_name": "TKS Kurier-Service GmbH Website Redesign",
+  "theme": "Light",
+  "archetype": "Archetype 4 (Swiss & High-Contrast) - Modified with E1 Generous Spacing Philosophy",
+  "emotional_tone": "Fast, precise, modern, inviting, reliable",
+  "colors": {
+    "primary": "#FFD400",
+    "primary_hover": "#FFEA66",
+    "background": "#FFFFFF",
+    "surface": "#F8F9FA",
+    "surface_hover": "#F1F3F5",
+    "text_main": "#111111",
+    "text_muted": "#555555",
+    "border_color": "#E5E7EB",
+    "accent_dark": "#1A1A1A"
   },
   "typography": {
     "headings": {
-      "font_family": "Barlow Condensed, sans-serif",
-      "weights": ["700", "800"],
-      "usage": "All section titles, hero text, and major CTAs. Use uppercase for maximum impact.",
-      "letter_spacing": "tracking-tight"
+      "family": "Barlow Condensed, sans-serif",
+      "style": "uppercase, tracking-tight, font-bold"
     },
     "body": {
-      "font_family": "Manrope, sans-serif",
-      "weights": ["400", "500", "600"],
-      "usage": "Paragraphs, labels, navigation, and form inputs.",
-      "letter_spacing": "tracking-normal"
+      "family": "Manrope, sans-serif",
+      "style": "tracking-normal, leading-relaxed"
     },
-    "mono": {
-      "font_family": "JetBrains Mono, monospace",
-      "weights": ["400"],
-      "usage": "Technical specs, tracking numbers, data points."
-    },
-    "google_fonts_import": "https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Manrope:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap"
-  },
-  "colors": {
-    "primary": {
-      "name": "TKS Yellow",
-      "hex": "#FFD400",
-      "tailwind": "bg-[#FFD400] text-black",
-      "usage": "Primary CTAs, highlights, active states, progress bars."
-    },
-    "secondary": {
-      "name": "Obsidian Black",
-      "hex": "#111111",
-      "tailwind": "bg-[#111111] text-white",
-      "usage": "Header, Footer, Dark Sections, Primary Text on Light."
-    },
-    "background": {
-      "light": "#FFFFFF",
-      "subtle": "#F4F4F5",
-      "dark": "#09090B"
-    },
-    "text": {
-      "primary": "#18181B",
-      "secondary": "#71717A",
-      "inverse": "#FFFFFF"
-    },
-    "border": {
-      "light": "#E4E4E7",
-      "dark": "#27272A"
+    "scale": {
+      "h1": "text-5xl sm:text-6xl lg:text-7xl",
+      "h2": "text-4xl sm:text-5xl lg:text-6xl",
+      "h3": "text-2xl sm:text-3xl lg:text-4xl",
+      "h4": "text-xl sm:text-2xl",
+      "body": "text-base lg:text-lg",
+      "small": "text-sm uppercase tracking-[0.2em]"
     }
   },
-  "layout": {
-    "container": {
-      "maxWidth": "max-w-7xl",
-      "padding": "px-4 md:px-8 lg:px-12",
-      "center": "mx-auto"
+  "spacing_and_layout": {
+    "philosophy": "Generous Spacing Philosophy. End the 'cramped/stiff' feel by utilizing extreme white space. 2-3x typical padding.",
+    "section_padding": "py-24 md:py-32",
+    "container": "max-w-7xl mx-auto px-6 md:px-12",
+    "service_list_layout": "Staggered asymmetrical grid or ultra-wide list items with gap-16 to gap-24 between image and text. NO cramped boxes. Images should have max-h-[60vh] to avoid dominating height.",
+    "border_radius": "Use rounded-2xl or rounded-3xl on images to soften the 'stiff' corporate feel while maintaining the high-contrast color scheme."
+  },
+  "button_design": {
+    "previous_state": "Sharp rectangle with hard shadow (User hates this)",
+    "new_state": "Glassmorphism 2.0 / Modern Pill",
+    "classes": "inline-flex items-center justify-center gap-2 px-8 py-4 bg-[#FFD400] text-[#111111] font-bold rounded-full hover:bg-[#FFEA66] focus:ring-4 focus:ring-[#FFD400]/50 transition-all duration-300 transform hover:-translate-y-1 shadow-[0_8px_30px_rgba(255,212,0,0.3)] hover:shadow-[0_12px_40px_rgba(255,212,0,0.4)]",
+    "secondary_classes": "inline-flex items-center justify-center gap-2 px-8 py-4 bg-white text-[#111111] font-bold rounded-full border-2 border-[#111111] hover:bg-[#111111] hover:text-white transition-all duration-300 transform hover:-translate-y-1"
+  },
+  "motion_and_interactions": {
+    "hover_states": "Buttons lift and glow. Images slightly scale up (scale-105) inside overflow-hidden wrappers on hover.",
+    "scroll_animations": "Use framer-motion for smooth staggered reveal of service items as the user scrolls down.",
+    "links": "Underline expand on hover."
+  },
+  "components_instructions": {
+    "hero_section": "Generous hero with #FFD400 background or highly stylized image overlay. Huge Barlow Condensed heading (e.g., 'SCHNELL. SICHER. ZUVERLÄSSIG.'). Use purely rounded pill buttons for the primary CTA.",
+    "services_overview": "This is the primary pain point. DO NOT use the standard alternating 1:1 image/text grid with 0 gap. Instead: Use a single column of 'Service Rows'. Each row has `grid grid-cols-1 lg:grid-cols-12 gap-16 items-center mb-32`. The image takes `col-span-6` (with `rounded-3xl` overflow-hidden) and text takes `col-span-6`. Alternate left/right for visual rhythm, but the key is the MASSIVE gap (gap-16 or gap-24) to kill the cramped feeling. Add small yellow accents to tie into the brand.",
+    "service_cards": "If using cards for quick overviews on the homepage: use a light gray surface (#F8F9FA) with padding p-12, rounded-3xl, NO drop shadow. Minimalist icon top-left, H3 title, soft Manrope description, and a text-link with an arrow.",
+    "navigation": "Sticky, glassmorphism (`bg-white/80 backdrop-blur-xl border-b border-gray-100`). Black text links, yellow CTA button.",
+    "footer": "Dark mode footer (bg-[#111111] text-white) to ground the design. Huge yellow logo or typography."
+  },
+  "icons": {
+    "library": "lucide-react",
+    "style": "Minimalist, stroke-width 1.5, slightly oversized (w-8 h-8 or w-10 h-10) in yellow (#FFD400) or black (#111111) depending on background."
+  },
+  "media_urls": {
+    "hero_image": {
+      "url": "https://images.unsplash.com/photo-1559836535-9cec95119b96?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NTYxNzV8MHwxfHNlYXJjaHwxfHxjb3VyaWVyJTIwZGVsaXZlcnklMjB2YW4lMjBjYXJnb3xlbnwwfHx8eWVsbG93fDE3NzU2ODkyMzd8MA&ixlib=rb-4.1.0&q=85",
+      "description": "Yellow van representing courier speed and the TKS brand color.",
+      "category": "hero"
     },
-    "spacing": {
-      "section_gap": "py-24 lg:py-32",
-      "element_gap": "gap-6 lg:gap-12"
-    },
-    "grid_system": {
-      "bento_mode_a": "grid grid-cols-1 md:grid-cols-8 lg:grid-cols-12 gap-4 md:gap-8",
-      "service_grid": "grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"
-    }
-  },
-  "components": {
-    "buttons": {
-      "primary": "bg-[#FFD400] text-black hover:bg-[#E6BF00] font-bold uppercase tracking-wide rounded-none px-8 py-4 transition-all duration-200 hover:-translate-y-1 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]",
-      "secondary": "bg-transparent border-2 border-black text-black hover:bg-black hover:text-white font-bold uppercase tracking-wide rounded-none px-8 py-4 transition-all duration-200",
-      "outline_dark": "bg-transparent border-2 border-white text-white hover:bg-white hover:text-black font-bold uppercase tracking-wide rounded-none px-8 py-4 transition-all duration-200"
-    },
-    "cards": {
-      "service_card": "group relative bg-white border border-zinc-200 p-8 hover:border-[#FFD400] transition-colors duration-300 flex flex-col h-full",
-      "feature_card": "bg-zinc-50 p-6 border-l-4 border-[#FFD400]"
-    },
-    "inputs": {
-      "style": "rounded-none border-zinc-300 focus:border-[#FFD400] focus:ring-1 focus:ring-[#FFD400] bg-white h-12"
-    }
-  },
-  "visual_enhancers": {
-    "textures": "Use subtle noise overlay on dark sections (opacity 0.05).",
-    "borders": "Use 'Grid Borders' style for technical sections (1px solid zinc-200).",
-    "shadows": "Sharp, hard shadows (shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]) for buttons and key elements to emphasize the 'tactical' feel.",
-    "icons": "Lucide React icons. Stroke width 1.5px. Use yellow fill for accents where appropriate."
-  },
-  "motion": {
-    "type": "Industrial & Linear",
-    "transitions": "transition-all duration-200 ease-out",
-    "hover_effects": "Slight lift (-2px) + Hard Shadow expansion.",
-    "scroll_reveal": "Fade in + Slide up (20px). Stagger children by 0.1s."
-  },
-  "images": {
-    "hero_bg": "https://images.pexels.com/photos/11654082/pexels-photo-11654082.jpeg",
-    "warehouse": "https://images.pexels.com/photos/4483555/pexels-photo-4483555.jpeg",
-    "cargo_plane": "https://images.pexels.com/photos/35424560/pexels-photo-35424560.jpeg",
-    "hazardous": "https://images.pexels.com/photos/16100084/pexels-photo-16100084.jpeg",
-    "handshake": "https://images.pexels.com/photos/6285089/pexels-photo-6720535.jpeg",
-    "map_placeholder": "Use a custom map component or a high-quality abstract map image."
-  },
-  "navigation": {
-    "structure": [
-      { "label": "Home", "path": "/" },
-      { "label": "Leistungen", "path": "/services" },
-      { "label": "Über uns", "path": "/about" },
-      { "label": "Kontakt", "path": "/contact" }
+    "services": [
+      {
+        "id": "express_courier",
+        "title": "Express Kurier",
+        "url": "https://images.unsplash.com/photo-1772200514909-c0ba6cba34f0?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAzMzl8MHwxfHNlYXJjaHw0fHxsb2dpc3RpY3MlMjBkZWxpdmVyeSUyMHBhY2thZ2UlMjBjb3VyaWVyfGVufDB8fHx8MTc3NTY4OTIyNnww&ixlib=rb-4.1.0&q=85",
+        "description": "Yellow cargo bike for local express delivery."
+      },
+      {
+        "id": "direct_transport",
+        "title": "Direktfahrten",
+        "url": "https://images.unsplash.com/photo-1762320723943-527ff68405c3?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAzMzl8MHwxfHNlYXJjaHwxfHxsb2dpc3RpY3MlMjBkZWxpdmVyeSUyMHBhY2thZ2UlMjBjb3VyaWVyfGVufDB8fHx8MTc3NTY4OTIyNnww&ixlib=rb-4.1.0&q=85",
+        "description": "Delivery person walking down city street."
+      },
+      {
+        "id": "freight_cargo",
+        "title": "Stückgut & Fracht",
+        "url": "https://images.unsplash.com/photo-1769477145932-edd5a9d7567c?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAzMzl8MHwxfHNlYXJjaHwyfHxsb2dpc3RpY3MlMjBkZWxpdmVyeSUyMHBhY2thZ2UlMjBjb3VyaWVyfGVufDB8fHx8MTc3NTY4OTIyNnww&ixlib=rb-4.1.0&q=85",
+        "description": "Man loading heavy boxes from a truck."
+      },
+      {
+        "id": "warehousing",
+        "title": "Lagerung & Logistik",
+        "url": "https://images.unsplash.com/photo-1740914994657-f1cdffdc418e?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1NzV8MHwxfHNlYXJjaHwyfHx3YXJlaG91c2UlMjBzdG9yYWdlJTIwbG9naXN0aWNzfGVufDB8fHx8MTc3NTY4OTIyNnww&ixlib=rb-4.1.0&q=85",
+        "description": "Yellow forklift in warehouse."
+      },
+      {
+        "id": "special_deliveries",
+        "title": "Sonderfahrten",
+        "url": "https://images.unsplash.com/photo-1764447629024-ca654bb7dc87?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAzMzl8MHwxfHNlYXJjaHwzfHxsb2dpc3RpY3MlMjBkZWxpdmVyeSUyMHBhY2thZ2UlMjBjb3VyaWVyfGVufDB8fHx8MTc3NTY4OTIyNnww&ixlib=rb-4.1.0&q=85",
+        "description": "Motorcycle carrying large cardboard boxes."
+      }
     ],
-    "cta": { "label": "Angebot anfordern", "path": "/quote" }
-  },
-  "universal_guidelines": {
-    "do_not_use": ["Rounded corners > 4px", "Gradients on text", "Generic stock photos of people in suits"],
-    "must_do": ["Use uppercase for headings", "Ensure high contrast", "Keep layouts dense and information-rich"],
-    "accessibility": "Ensure all text on yellow background is BLACK (#000000) for contrast ratio > 10:1."
-  },
-  "instructions_to_main_agent": [
-    "1. Install dependencies: `npm install lucide-react framer-motion clsx tailwind-merge`",
-    "2. Update `tailwind.config.js` with the custom colors and fonts.",
-    "3. Create a `Layout` component that includes the Header (Dark) and Footer (Dark).",
-    "4. Build the `Hero` section using the 'hero_bg' image with a dark overlay (bg-black/60) to ensure text readability.",
-    "5. Implement the 'Service Grid' using the Bento Grid strategy.",
-    "6. Use the 'Contact Form' on the homepage for lead gen (high priority).",
-    "7. Ensure the site is fully responsive (Mobile First)."
-  ]
+    "about_warehouse": {
+      "url": "https://images.pexels.com/photos/30824313/pexels-photo-30824313.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "description": "Warehouse scene for background textures or about sections",
+      "category": "background"
+    }
+  }
 }
