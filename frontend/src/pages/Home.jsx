@@ -106,7 +106,7 @@ export default function Home() {
         <div className="relative max-w-7xl mx-auto px-4 md:px-8 py-24">
           <div className="max-w-3xl">
             <div className="inline-block bg-tks-yellow text-black px-4 py-1 font-heading font-bold text-sm uppercase tracking-widest mb-6 animate-fade-in-up">
-              Kurierdienst Neumünster • Schleswig-Holstein
+              {language === 'de' ? 'Kurierdienst Neumünster • Schleswig-Holstein' : 'Courier Service Neumünster • Schleswig-Holstein'}
             </div>
             
             <h1 className="font-heading font-extrabold text-4xl sm:text-5xl lg:text-6xl text-white uppercase leading-tight mb-6 animate-fade-in-up animation-delay-100" data-testid="hero-title">

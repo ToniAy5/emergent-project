@@ -263,7 +263,7 @@ export default function Quote() {
                       name="weight"
                       value={formData.weight}
                       onChange={handleChange}
-                      placeholder="z.B. 25 kg"
+                      placeholder={language === 'de' ? 'z.B. 25 kg' : 'e.g. 25 kg'}
                       className="rounded-xl border-zinc-300 focus:border-tks-yellow focus:ring-tks-yellow h-12"
                       data-testid="quote-input-weight"
                     />
@@ -278,7 +278,7 @@ export default function Quote() {
                       name="dimensions"
                       value={formData.dimensions}
                       onChange={handleChange}
-                      placeholder="z.B. 50×40×30 cm"
+                      placeholder={language === 'de' ? 'z.B. 50×40×30 cm' : 'e.g. 50×40×30 cm'}
                       className="rounded-xl border-zinc-300 focus:border-tks-yellow focus:ring-tks-yellow h-12"
                       data-testid="quote-input-dimensions"
                     />

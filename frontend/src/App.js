@@ -3,6 +3,7 @@ import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
 import { useEffect } from "react";
 import { LanguageProvider } from "./context/LanguageContext";
 import { Toaster } from "./components/ui/sonner";
+import CookieConsent from "./components/CookieConsent";
 
 // Pages
 import Home from "./pages/Home";
@@ -38,6 +39,7 @@ function App() {
             <Route path="/impressum" element={<Impressum />} />
             <Route path="/datenschutz" element={<Datenschutz />} />
           </Routes>
+          <CookieConsent />
         </BrowserRouter>
         <Toaster position="top-right" />
       </div>
